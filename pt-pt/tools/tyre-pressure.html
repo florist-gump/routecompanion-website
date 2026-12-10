@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de pressão dos pneus de bicicleta (estrada, gravilha, BTT) | Route Companion</title>
+    <meta name="description" content="Calculadora gratuita de pressão de pneus para estrada, gravilha e BTT. Pressão à frente e atrás, em psi e bar, a partir do peso do ciclista, da largura do pneu, do piso e da configuração, com base no método de 15% de deformação do pneu.">
+    <link rel="canonical" href="https://routecompanion.app/pt-pt/tools/tyre-pressure.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/tools/tyre-pressure.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/tools/tyre-pressure.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/tools/tyre-pressure.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/tools/tyre-pressure.html">
+    <meta property="og:title" content="Calculadora de pressão dos pneus de bicicleta (estrada, gravilha, BTT)">
+    <meta property="og:description" content="Pressões à frente e atrás com base no peso do ciclista, na largura dos pneus, no piso e na configuração. Gratuito e corre no teu browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de pressão dos pneus Route Companion","url":"https://routecompanion.app/pt-pt/tools/tyre-pressure.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que pressão devo usar em gravel?","acceptedAnswer":{"@type":"Answer","text":"Depende do peso do ciclista, da largura dos pneus e de quão solto está o piso. Como referência aproximada, um ciclista de 75 kg com 10 kg de bicicleta e equipamento (85 kg no total) e pneus tubeless de 40 mm costuma usar cerca de 35 psi à frente e 39 psi atrás em terra compacta, e menos em gravilha solta ou terreno pedregoso. Usa a calculadora para obteres um valor adaptado à tua configuração e afina-o em ±2 psi ao longo de algumas voltas."}},{"@type":"Question","name":"Porque é que as pressões dianteira e traseira são diferentes?","acceptedAnswer":{"@type":"Answer","text":"O teu peso não se distribui por igual entre as rodas. Na maioria das bicicletas, a traseira suporta mais, e ainda mais com bagagem atrás. Adaptar a pressão à carga de cada roda dá aos dois pneus a mesma deformação e mantém a bicicleta previsível nas curvas e a rolar."}},{"@type":"Question","name":"A pressão mais baixa dos pneus é realmente mais rápida?","acceptedAnswer":{"@type":"Answer","text":"Em estradas reais, geralmente sim, até certo ponto. Acima da pressão ideal, um pneu deixa de absorver a vibração e começa a saltar, o que custa velocidade e conforto. É por isso que esta calculadora erra ligeiramente por baixo em vez de por cima: um pouco macio rola mais depressa em superfícies irregulares do que um pouco duro."}},{"@type":"Question","name":"Qual é o método de 15% de deformação do pneu?","acceptedAnswer":{"@type":"Answer","text":"A deformação do pneu é o quanto o pneu comprime sob carga. Frank Berto mediu quanto os pneus de bicicleta se deformam sob carga a cada pressão e associou essas curvas a um objetivo de cerca de 15% de deformação, a regra prática dos fabricantes de pneus para equilibrar a resistência ao rolamento, o conforto e a proteção contra furos por compressão. Esta calculadora é testada com as curvas dele, com ajustes para o piso, a carcaça e o ritmo."}},{"@type":"Question","name":"As jantes hookless alteram a recomendação?","acceptedAnswer":{"@type":"Answer","text":"Sim. As jantes hookless (de lateral reta) estão limitadas a 72,5 psi (5 bar) pelas orientações da ETRTO, e muitas combinações de jante e pneu têm limites inferiores. Assinala a opção hookless e a calculadora limita o resultado e avisa-te."}}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-pt/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://routecompanion.app/pt-pt/tools/"},{"@type":"ListItem","position":3,"name":"Pressão dos pneus","item":"https://routecompanion.app/pt-pt/tools/tyre-pressure.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navegação no site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/pt-pt/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/pt-pt/tools/" aria-current="page">Ferramentas</a>
+                    <a href="/pt-pt/guides/">Guias</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/pt-pt/tools/">Ferramentas</a><span>Pressão dos pneus</span></p>
+        <header class="tool-hero">
+            <div>
+                <h1>Calculadora de pressão dos pneus</h1>
+                <p class="hero-copy">Pressão à frente e atrás com base no que realmente interessa: o teu peso, a largura dos pneus e o piso. Usa medições publicadas de deformação do pneu, não o valor impresso no flanco.</p>
+            </div>
+            <div class="tool-mascot" id="tool-mascot" aria-hidden="true"></div>
+        </header>
+
+        <main>
+            <div class="tool-app">
+                <div id="tool-root">
+                    <div class="tool-loading">A carregar a calculadora…</div>
+                </div>
+                <noscript><p class="tool-error">Esta calculadora precisa de JavaScript. Tudo corre no teu browser. Nada é carregado.</p></noscript>
+            </div>
+
+            <section class="section" id="how">
+                <h2>Em que se baseia o número</h2>
+                <p class="lead">A maioria dos ciclistas herda a pressão do hábito ou do máximo impresso no flanco do pneu. Ambos costumam ser demasiado altos.</p>
+                <p>O modelo funciona em três passos. Primeiro, pega no peso total, tu, bicicleta e equipamento, e distribui-o pelas rodas consoante o tipo de bicicleta: por exemplo, cerca de 48/52 à frente e atrás numa bicicleta de estrada e 44/56 numa bicicleta com carga ou de bikepacking. Depois, atribui a cada roda a pressão que deforma o pneu cerca de 15% sob essa carga. A pressão para essa deformação vem das medições de carga e deformação de pneus de bicicleta publicadas por Frank Berto, e esta calculadora é testada com essas curvas. As curvas de Berto terminam nos 37 mm e ele excluiu explicitamente os pneus de BTT, por isso os pneus mais largos aproximam-se das gamas de pressão publicadas pelos fabricantes. Por fim, corrige o resultado para o piso, a carcaça, o tamanho da roda e o ritmo e respeita os limites ETRTO quando escolhes jantes hookless.</p>
+                <p>Porquê 15% de deformação? Abaixo disso o pneu salta sobre cada imperfeição e perde velocidade; acima disso, o pneu contorce-se, perde precisão nas curvas e corre o risco de furos por compressão e batidas na jante. O ponto ideal equilibra a resistência ao rolamento, a aderência e a proteção.</p>
+                <p>Onde foi preciso decidir, esta calculadora erra um pouco por baixo de propósito: em estradas reais, uns psi a menos quase não custam nada, enquanto uns psi a mais custam conforto e velocidade. É o mesmo cálculo da app Route Companion, onde também lê as superfícies ao longo do percurso planeado.</p>
+            </section>
+
+            <section class="section">
+                <h2>Pressão por disciplina</h2>
+                <p>Queres uma página ajustada à tua forma de pedalar, com uma tabela de pressões típicas para o teu peso? Abre a calculadora predefinida para a tua modalidade:</p>
+                <div class="sibling-tools">
+                    <a href="/pt-pt/tools/tyre-pressure/road.html">Pressão dos pneus da bicicleta de estrada</a>
+                    <a href="/pt-pt/tools/tyre-pressure/gravel.html">Pressão dos pneus de gravilha</a>
+                    <a href="/pt-pt/tools/tyre-pressure/mtb.html">Pressão dos pneus de BTT</a>
+                </div>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>Perguntas comuns</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Que pressão devo usar em gravel?</summary>
+                        <p>Depende do peso do ciclista, da largura dos pneus e de quão solto está o piso. Como referência aproximada, um ciclista de 75 kg com 10 kg de bicicleta e equipamento (85 kg no total) e pneus tubeless de 40 mm costuma usar cerca de 35 psi à frente e 39 psi atrás em terra compacta, e menos em gravilha solta ou terreno pedregoso. Usa a calculadora para obteres um valor adaptado à tua configuração e afina-o em ±2 psi ao longo de algumas voltas.</p>
+                    </details>
+                    <details>
+                        <summary>Porque é que as pressões dianteira e traseira são diferentes?</summary>
+                        <p>O teu peso não se distribui por igual entre as rodas. Na maioria das bicicletas, a traseira suporta mais, e ainda mais com bagagem atrás. Adaptar a pressão à carga de cada roda dá aos dois pneus a mesma deformação e mantém a bicicleta previsível nas curvas e a rolar.</p>
+                    </details>
+                    <details>
+                        <summary>A pressão mais baixa é realmente mais rápida?</summary>
+                        <p>Em estradas reais, geralmente sim, até certo ponto. Acima da pressão ideal, um pneu deixa de absorver a vibração e começa a saltar, o que custa velocidade e conforto. Um pouco macio rola mais rapidamente em superfícies ásperas do que um pouco duro, e é por isso que esta calculadora prefere ficar um pouco abaixo.</p>
+                    </details>
+                    <details>
+                        <summary>Qual é o método de 15% de deformação do pneu?</summary>
+                        <p>A deformação do pneu é o quanto o pneu comprime sob carga. Frank Berto mediu quanto os pneus de bicicleta se deformam sob carga a cada pressão e associou essas curvas a um objetivo de cerca de 15% de deformação, a regra prática dos fabricantes de pneus para equilibrar a resistência ao rolamento, o conforto e a proteção contra furos por compressão. Esta calculadora é testada com as curvas dele, com ajustes para o piso, a carcaça e o ritmo.</p>
+                    </details>
+                    <details>
+                        <summary>As jantes hookless alteram a recomendação?</summary>
+                        <p>Sim. As jantes hookless (de lateral reta) estão limitadas a 72,5 psi (5 bar) pelas orientações da ETRTO, e muitas combinações de jante e pneu têm limites inferiores. Assinala a opção hookless e a calculadora limita o resultado e avisa-te. Verifica sempre os limites definidos pelos fabricantes da jante e do pneu.</p>
+                    </details>
+                    <details>
+                        <summary>Faz diferença usar tubeless ou câmara de ar?</summary>
+                        <p>Sim. Uma câmara de ar pode sofrer um furo por compressão, por isso uma câmara de butil precisa de mais pressão do que o mesmo pneu tubeless: cerca de 13% a mais em asfalto normal, e um pouco menos em gravilha e trilhos. Escolhe a tua configuração na calculadora e ela ajusta-se.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="tool-cta">
+                <div>
+                    <h2>A tua pressão muda com o percurso.</h2>
+                    <p>A app Route Companion analisa os pisos do teu percurso, como asfalto, terra compacta e gravilha solta, e recomenda a pressão para a combinação que vais realmente percorrer. Encontras o valor na checklist antes da volta, junto da meteorologia, da roupa e da nutrição.</p>
+                </div>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">Descarrega a app</a>
+            </section>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/pt-pt/">Início</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/tools/">Ferramentas</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/guides/">Guias</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Imprensa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Política de privacidade</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termos de utilização</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Apoio</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script type="module" src="/tools/assets/tyre-pressure.js"></script>
+
+
+</body></html>

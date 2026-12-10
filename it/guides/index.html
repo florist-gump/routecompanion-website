@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="it"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide per la preparazione del percorso | Route Companion</title>
+    <meta name="description" content="Guide per preparare percorsi in bici e di corsa: meteo, abbigliamento, alimentazione, pressione degli pneumatici, idratazione e soste per acqua o cibo.">
+    <link rel="canonical" href="https://routecompanion.app/it/guides/">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/">
+    <meta property="og:title" content="Guide per la preparazione del percorso">
+    <meta property="og:description" content="Meteo, abbigliamento, alimentazione, pressione degli pneumatici, idratazione e soste per percorsi in bici e di corsa.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/1.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- nav:start -->
+      <nav class="site-nav" aria-label="Navigazione del sito">
+          <div class="site-nav-inner">
+              <a class="brand-link" href="/it/">
+                  <img src="/assets/icon.png" alt="" width="30" height="30">
+                  <span>Route Companion</span>
+              </a>
+              <div class="nav-links">
+                  <a href="/it/tools/">Strumenti</a>
+                  <a href="/it/guides/" aria-current="page">Guide</a>
+                  <span class="theme-switcher">
+                      <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aspetto">
+                          <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                          <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                      </button>
+                      <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                          <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Come il sistema<span class="theme-check" aria-hidden="true"></span></button>
+                          <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modalità chiara<span class="theme-check" aria-hidden="true"></span></button>
+                          <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modalità scura<span class="theme-check" aria-hidden="true"></span></button>
+                      </span>
+                  </span>
+                  <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+              </div>
+          </div>
+      </nav>
+      <!-- nav:end -->
+
+      <header class="hero">
+        <div>
+          <p class="kicker">Guide per la preparazione del percorso</p>
+          <h1>Pianifica le cose che il tracciato non copre.</h1>
+          <p class="hero-copy">
+            Un file GPX ti dice dove andare. Non ti dice se il vento cambia dopo la curva, se una borraccia è sufficiente o se la fontana successiva è davvero davanti a te.
+          </p>
+        </div>
+        <div class="phone-stage">
+          <div class="phone-frame">
+            <img src="/screenshots/1.png" alt="Schermata del meteo lungo il percorso in Route Companion" width="640" height="1387">
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="section">
+          <p class="kicker">Guide</p>
+          <h2>Le piccole decisioni che salvano l’uscita.</h2>
+          <div class="guide-link-list">
+            <a class="guide-link-row" href="/guides/long-rides.html">
+              <strong>Pianifica un giro lungo (in inglese)</strong>
+              <span>Quando arrivi a ogni sosta in una giornata da 200 a 600 km, cosa sarà ancora aperto, dov’è il tratto più lungo senza acqua e come condividere il piano con il tuo gruppo.</span>
+            </a>
+            <a class="guide-link-row" href="/guides/multi-day-trips.html">
+              <strong>Pianifica un viaggio di più giorni (in inglese)</strong>
+              <span>Dividi un percorso in giorni per distanza o tempo in movimento, scegli un hotel o un campeggio vicino alla fine di ogni giornata e salva il viaggio per percorrerlo un giorno alla volta.</span>
+            </a>
+            <a class="guide-link-row" href="/guides/bikepacking-day-by-day.html">
+              <strong>Bikepacking giorno per giorno (in inglese)</strong>
+              <span>Dividi il viaggio, trova un letto, organizza i pasti. Quanto pedalare ogni giorno, dove dormire e dove trovare cena e colazione.</span>
+            </a>
+            <a class="guide-link-row" href="/guides/route-surface.html">
+              <strong>Guarda la superficie del tuo percorso (in inglese)</strong>
+              <span>Dove il percorso è asfaltato, gravel o non asfaltato, quanto ce n’è di ciascun tipo e cosa controllare prima di scegliere bici o pneumatici.</span>
+            </a>
+            <a class="guide-link-row" href="/it/guides/cycling-weather-clothing.html">
+              <strong>Cosa indossare per andare in bici</strong>
+              <span>Le tabelle delle temperature aiutano, ma le uscite vere hanno vento, orari della pioggia, discese, buio e sudore. Questa è la logica dietro il consiglio sull’abbigliamento.</span>
+            </a>
+            <a class="guide-link-row" href="/it/guides/running-weather-clothing.html">
+              <strong>Cosa indossare per correre</strong>
+              <span>Chi corre si scalda più in fretta, porta meno cose e fa scelte diverse su pioggia e vento. Questa è la versione per la corsa del controllo dell’abbigliamento.</span>
+            </a>
+            <a class="guide-link-row" href="/it/guides/cycling-fueling.html">
+              <strong>Alimentazione e idratazione per il ciclismo</strong>
+              <span>Gestisci i tuoi carboidrati all’ora, le borracce, un mix economico di zucchero/sale e soprattutto, individua dove puoi fare rifornimento lungo il percorso.</span>
+            </a>
+            <a class="guide-link-row" href="/it/guides/cycling-tyre-pressure.html">
+              <strong>Pressione pneumatici bici</strong>
+              <span>Perché larghezza misurata, peso totale, fondo, carcassa e terreni misti contano più del numero stampato sullo pneumatico.</span>
+            </a>
+            <a class="guide-link-row" href="/it/guides/route-stops.html">
+              <strong>Trova soste lungo un percorso</strong>
+              <span>Perché «vicino a me» non funziona in bici, come scorrere un percorso GPX in cerca di acqua e cibo e come verificare i risultati di OpenStreetMap prima di fidarti.</span>
+            </a>
+          </div>
+          <p class="section-note"><a href="/it/whats-new/">Scopri le novità</a></p>
+        </section>
+
+        <section class="section">
+          <h2>Perché si trova qui</h2>
+          <p>
+            Route Companion parte dal percorso e si allarga da lì. Controlla il meteo per percorso e ora, suggerisce l’abbigliamento per ciclismo e corsa, calcola il fabbisogno di cibo e liquidi, trova le soste nell’ordine del giro ed esporta tutto su Garmin e Wahoo.
+          </p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Scarica dall’App Store</a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=app.routecompanion">Disponibile su Google Play</a>
+          </div>
+        </section>
+      </main>
+
+      <!-- footer:start -->
+      <footer class="footer">
+          <p class="footer-links">
+              <a href="/it/">Home</a>
+              <span class="dot">·</span>
+              <a href="/it/tools/">Strumenti</a>
+              <span class="dot">·</span>
+              <a href="/it/guides/">Guide</a>
+              <span class="dot">·</span>
+              <a href="/press.html">Stampa</a>
+              <span class="dot">·</span>
+              <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+              <span class="dot">·</span>
+              <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+              <span class="dot">·</span>
+              <a href="/privacy.html">Informativa sulla privacy</a>
+              <span class="dot">·</span>
+              <a href="/terms.html">Termini di servizio</a>
+              <span class="dot">·</span>
+              <a href="mailto:support@routecompanion.app">Supporto</a>
+          </p>
+          <p class="footer-copyright">© 2026 Route Companion. Tutti i diritti riservati.</p>
+      </footer>
+      <!-- footer:end -->
+    </div>
+  
+
+</body></html>

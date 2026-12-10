@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de pressão dos pneus para ciclismo: estrada, gravel e BTT | Route Companion</title>
+    <meta name="description" content="Guia de pressão dos pneus para percursos de estrada, gravel e BTT: largura medida, peso do ciclista e da bicicleta, rugosidade da superfície, carcaça, terreno misto e limites de segurança.">
+    <link rel="canonical" href="https://routecompanion.app/pt-pt/guides/cycling-tyre-pressure.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/cycling-tyre-pressure.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/cycling-tyre-pressure.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/cycling-tyre-pressure.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/cycling-tyre-pressure.html">
+    <meta property="og:title" content="Guia de pressão dos pneus para ciclismo: estrada, gravel e BTT">
+    <meta property="og:description" content="Largura medida do pneu, peso do sistema, rugosidade da superfície, carcaça, terreno misto e porque é que a pressão adaptada ao percurso é melhor do que um número igual para todos.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/tyre-pressure.jpg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-06-02","dateModified":"2026-07-25","headline":"Guia de pressão dos pneus para ciclismo: estrada, gravel e BTT","description":"Guia de pressão dos pneus para percursos de estrada, gravel e BTT: largura medida, peso do ciclista e da bicicleta, rugosidade da superfície, carcaça, terreno misto e limites de segurança.","author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/pt-pt/guides/cycling-tyre-pressure.html"}
+    </script>
+      <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://routecompanion.app/guides/"},{"@type":"ListItem","position":3,"name":"Pressão dos pneus de bicicleta","item":"https://routecompanion.app/pt-pt/guides/cycling-tyre-pressure.html"}]}
+    </script>
+</head>
+  <body>
+    <div class="page-shell">
+      <!-- nav:start -->
+      <nav class="site-nav" aria-label="Navegação no site">
+          <div class="site-nav-inner">
+              <a class="brand-link" href="/pt-pt/">
+                  <img src="/assets/icon.png" alt="" width="30" height="30">
+                  <span>Route Companion</span>
+              </a>
+              <div class="nav-links">
+                  <a href="/pt-pt/tools/">Ferramentas</a>
+                  <a href="/pt-pt/guides/" aria-current="page">Guias</a>
+                  <span class="theme-switcher">
+                      <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                          <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                          <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                      </button>
+                      <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                          <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                          <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                          <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                      </span>
+                  </span>
+                  <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+              </div>
+          </div>
+      </nav>
+      <!-- nav:end -->
+
+      <p class="breadcrumb"><a href="/pt-pt/guides/">Guias</a><span>Pressão dos pneus de bicicleta</span></p>
+      <header class="hero">
+        <div>
+          <p class="kicker">Guia de pressão dos pneus</p>
+          <h1>Deixa de adivinhar pelo flanco do pneu.</h1>
+          <p class="hero-copy">
+            A pressão dos pneus não é um único número. Varia com a largura medida dos pneus, o peso do ciclista e da bicicleta, a carcaça, a velocidade, a rugosidade da superfície e as secções mais irregulares que realmente planeias percorrer.
+          </p>
+        </div>
+        <div class="phone-stage">
+          <div class="phone-frame">
+            <img src="/screenshots/tyre-pressure.jpg" alt="Calculadora de pressão dos pneus do Route Companion com os PSI dianteiro e traseiro" width="590" height="1280">
+          </div>
+        </div>
+      </header>
+
+      <main class="guide-grid">
+        <article class="article">
+                <a class="guide-row tool-next" href="/pt-pt/tools/tyre-pressure.html">
+                    <strong>Queres o teu número, não a teoria?</strong>
+                    <span>Usa a calculadora de pressão dos pneus gratuita</span>
+                </a>
+          <section class="section" id="inputs">
+            <h2>Começa com o peso que os pneus realmente carregam.</h2>
+            <p class="lead">
+              A pressão depende sobretudo da carga, do volume de ar e do terreno. Um pneu de estrada de 32 mm sob um ciclista leve não precisa da mesma pressão que o mesmo pneu numa configuração de bikepacking carregada.
+            </p>
+            <p>Pensa em três grupos:</p>
+            <ul class="editorial-list">
+              <li>
+                <strong>Peso do ciclista:</strong> a maior parte da carga, e aquela de que a maioria das calculadoras precisa primeiro.
+              </li>
+              <li>
+                <strong>Peso da bicicleta:</strong> quadro, rodas, garrafas, bolsas, luzes, ferramentas e tudo o que está montado na bicicleta.
+              </li>
+              <li>
+                <strong>Equipamento para ciclismo:</strong> Roupa extra, carga, comida, garrafas cheias e os aspetos que mudam de uma viagem para outra.
+              </li>
+            </ul>
+            <p>
+              A largura medida do pneu importa mais do que a indicada no pneu. A largura interna da jante e a forma da carcaça podem fazer um pneu de «30 mm» medir 31, 32 ou mais. Usa um paquímetro se puderes.
+            </p>
+            <p>
+              O diâmetro da roda é um dado menos importante do que a carga ou a largura medida, mas ainda assim altera o volume de ar e a área de contacto. Usa o tamanho da roda realmente montada na bicicleta: 700c/29 polegadas, 650b/27,5 polegadas ou 26 polegadas.
+            </p>
+          </section>
+
+          <section class="section" id="surface">
+            <h2>Pisos mais irregulares pedem menos pressão.</h2>
+            <p>
+              Em asfalto perfeitamente liso, um pneu mais firme pode parecer rápido. Mas em asfalto rugoso ou degradado, ou em gravilha, pressão a mais faz a bicicleta saltar e vibrar em vez de rolar suavemente. Baixar a pressão pode melhorar o conforto, o controlo e até a velocidade.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Superfície</th>
+                    <th>Tendência da pressão</th>
+                    <th>O que importa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Superfície">Asfalto liso</td>
+                    <td data-label="Tendência da pressão">Mais alta</td>
+                    <td data-label="O que importa">Velocidade e apoio sem agressividade.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Superfície">Asfalto desgastado</td>
+                    <td data-label="Tendência da pressão">Um pouco mais baixa</td>
+                    <td data-label="O que importa">Menos vibração e melhor aderência em terrenos irregulares.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Superfície">Gravilha compactada</td>
+                    <td data-label="Tendência da pressão">Mais baixa</td>
+                    <td data-label="O que importa">Prioriza controlo, conforto e impactos menos bruscos.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Superfície">Gravilha solta ou grossa</td>
+                    <td data-label="Tendência da pressão">Ainda mais baixa</td>
+                    <td data-label="O que importa">A aderência e a proteção da jante começam a pesar mais.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Superfície">Trilho de BTT</td>
+                    <td data-label="Tendência da pressão">Terreno primeiro</td>
+                    <td data-label="O que importa">Aderência, suporte da carcaça, impactos e carga nas curvas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="mixed">
+            <h2>Não faças uma média às cegas em percursos com pisos diferentes.</h2>
+            <p>
+              Um percurso com 80% de asfalto e 20% de gravilha grossa não se resolve com uma simples média. O asfalto pode ditar a velocidade, mas é o troço irregular que decide se manténs o controlo e proteges as jantes.
+            </p>
+            <ul class="editorial-list">
+              <li>
+                Se a parte difícil for curta e evitável, escolhe uma pressão mais adequada à estrada e vai com cuidado.
+              </li>
+              <li>
+                Se o troço irregular for significativo, baixa a recomendação em direção à superfície mais irregular.
+              </li>
+              <li>
+                Se o percurso tiver troços longos de gravilha ou trilho, escolhe a pressão para esses troços, não para as ligações em asfalto liso.
+              </li>
+            </ul>
+            <p>
+              É aqui que o planeamento adaptado ao percurso ajuda. A pergunta útil não é «qual é a superfície média?», mas sim «que superfície vai castigar a pressão errada?»
+            </p>
+          </section>
+
+          <section class="section" id="setup">
+            <h2>A carcaça e a configuração alteram a resposta.</h2>
+            <p>
+              Uma câmara de butil precisa de mais pressão do que o mesmo pneu tubeless, porque uma câmara de ar pode sofrer um furo por compressão. Os pneus mais largos e as carcaças de maior volume costumam precisar de menos pressão para a mesma carga.
+            </p>
+            <p>
+              A pressão da frente e a da traseira costumam ser diferentes. A roda traseira suporta mais peso na maioria das bicicletas de estrada, gravel e montanha, por isso a pressão atrás costuma ser um pouco mais alta. Numa bicicleta de contrarrelógio, os valores podem ficar mais próximos. Uma configuração de bikepacking carregada pode precisar de mais suporte atrás.
+            </p>
+          </section>
+
+          <section class="section" id="safety">
+            <h2>Os limites do fabricante sobrepõem-se a qualquer calculadora.</h2>
+            <p>
+              Nunca uses uma pressão superior à máxima mais baixa indicada pelo fabricante do pneu, da jante, da fita da jante, do inserto ou da roda. As jantes hookless e as jantes tubeless de lateral reta exigem cuidados especiais, e algumas combinações de pneu e jante têm limites rigorosos.
+            </p>
+            <div class="recipe-panel">
+              <h3>Verifica a pressão dos pneus antes da viagem</h3>
+              <p>
+                Usa a largura medida dos pneus, verifica os dois pneus com o mesmo manómetro, confirma a pressão máxima da jante e do pneu e baixa a pressão para percursos mais irregulares antes de saíres de casa. Volta a verificar depois de mexeres no selante ou de trocares um pneu.
+              </p>
+            </div>
+          </section>
+
+          <section class="section" id="app">
+            <h2>Como o Route Companion estima a pressão</h2>
+            <p>
+              A app usa o peso do ciclista, da bicicleta e do equipamento, a largura medida dos pneus, o piso selecionado, o ritmo, a configuração dos pneus, o diâmetro da roda, o tipo de jante e a categoria da bicicleta para estimar a pressão à frente e atrás em incrementos de meio PSI. Para pneus de estrada e de gravel em estrada, o objetivo é
+              <em>deformação do pneu</em>: quanto o pneu se deforma sob a carga da roda, fixado perto dos clássicos ~15%. É derivado da carga da roda e da largura medida do pneu, sendo mais firme em superfícies lisas e rápidas e mais macio à medida que a superfície fica irregular. Essa direção corresponde às evidências de que terrenos irregulares compensam uma pressão mais baixa, e de que ficar um pouco abaixo custa muito menos velocidade do que ficar demasiado alto. Os pneus de BTT e os muito largos recorrem a um modelo separado. Os valores em bar são derivados do resultado em PSI arredondado.
+            </p>
+            <p class="reference-note">
+              Para pneus até 37 mm, o modelo é validado com os dados publicados por Frank Berto sobre 15% de deformação do pneu (redesenhados pela <a href="https://www.renehersecycles.com/wp-content/uploads/2015/03/BQTireDrop.pdf">Bicycle Quarterly</a>), não contra a calculadora de uma única marca. Os pneus de gravilha mais largos aproximam-se das gamas de pressão dos fabricantes. A direção "mais irregular = mais baixa, e melhor errar por baixo" segue as conclusões sobre impedância e pressão de transição (breakpoint) encontradas em
+              <a href="https://silca.cc/blogs/silca/part-4b-rolling-resistance-and-impedance">SILCA</a>, René Herse, e um modelo de 2024 em <a href="https://arxiv.org/abs/2405.00019">Vehicle System Dynamics</a>.
+            </p>
+            <p>
+              Quando um percurso carregado tem dados de resumo da superfície, o Route Companion usa-os como indicação do piso. Converte as etiquetas detalhadas do percurso nas categorias de pressão simplificadas e prefere uma superfície irregular se for significativa: pelo menos cerca de 10% do percurso ou 2 km. Se o percurso não tiver resumo da superfície, a escolha do piso é manual.
+            </p>
+            <p>
+              Ainda não é um otimizador completo para superfícies mistas. Não calcula, a partir de cada segmento, pressões separadas para o asfalto e para os troços irregulares com segurança. Esse é o próximo passo útil quando os perfis de bicicleta e as predefinições de configuração adaptadas ao percurso estiverem prontos.
+            </p>
+            <div class="button-row">
+              <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Experimenta o Route Companion</a>
+              <a class="btn btn-secondary" href="/pt-pt/guides/cycling-fueling.html">Próximo: nutrição e hidratação</a>
+            </div>
+          </section>
+
+          <section class="section" id="sources">
+            <h2>Para que serve</h2>
+            <p>
+              Este guia é orientação de planeamento, não uma garantia de compatibilidade. A pressão dos pneus depende do equipamento, do estilo de pedalada, do terreno, da temperatura, da precisão do manómetro e da preferência pessoal.
+            </p>
+            <p class="reference-note">
+              Usa a recomendação da app como ponto de partida e ajusta depois de passeios reais. Se o cálculo e um limite do fabricante divergirem, segue o limite do fabricante.
+            </p>
+          </section>
+        </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Relacionados</h2>
+                <div class="related-links">
+                    <a href="/pt-pt/tools/tyre-pressure.html">Calculadora de pressão</a>
+                    <a href="/pt-pt/guides/cycling-fueling.html">Nutrição</a>
+                </div>
+            </aside>
+      </main>
+
+      <!-- footer:start -->
+      <footer class="footer">
+          <p class="footer-links">
+              <a href="/pt-pt/">Início</a>
+              <span class="dot">·</span>
+              <a href="/pt-pt/tools/">Ferramentas</a>
+              <span class="dot">·</span>
+              <a href="/pt-pt/guides/">Guias</a>
+              <span class="dot">·</span>
+              <a href="/press.html">Imprensa</a>
+              <span class="dot">·</span>
+              <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+              <span class="dot">·</span>
+              <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+              <span class="dot">·</span>
+              <a href="/privacy.html">Política de privacidade</a>
+              <span class="dot">·</span>
+              <a href="/terms.html">Termos de utilização</a>
+              <span class="dot">·</span>
+              <a href="mailto:support@routecompanion.app">Apoio</a>
+          </p>
+          <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+      </footer>
+      <!-- footer:end -->
+    </div>
+  
+
+</body></html>
