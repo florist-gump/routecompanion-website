@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O que vestir para correr: meteorologia, camadas e verificação do percurso | Route Companion</title>
+    <meta name="description" content="O que vestir para correr quando a temperatura, o vento, a hora da chuva, o esforço, a escuridão e a distância do percurso afetam o calor que sentes.">
+    <link rel="canonical" href="https://routecompanion.app/pt-pt/guides/running-weather-clothing.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/running-weather-clothing.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/running-weather-clothing.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/running-weather-clothing.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/running-weather-clothing.html">
+    <meta property="og:title" content="O que vestir para correr: meteorologia, camadas e verificação do percurso">
+    <meta property="og:description" content="Decisões de roupa para corrida com meteorologia variável, chuva, vento, esforço e verificações de roupa adaptadas ao percurso.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/running-weather.jpg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-06-02","dateModified":"2026-07-25","headline":"O que vestir para correr: meteorologia, camadas e verificação do percurso","description":"O que vestir para correr quando a temperatura, o vento, a hora da chuva, o esforço, a escuridão e a distância do percurso afetam o calor que sentes.","author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/pt-pt/guides/running-weather-clothing.html"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-pt/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://routecompanion.app/guides/"},{"@type":"ListItem","position":3,"name":"O que usar para correr","item":"https://routecompanion.app/pt-pt/guides/running-weather-clothing.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navegação no site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/pt-pt/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/pt-pt/tools/">Ferramentas</a>
+                    <a href="/pt-pt/guides/" aria-current="page">Guias</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/pt-pt/guides/">Guias</a><span>O que usar para correr</span></p>
+        <header class="hero">
+            <div>
+                <p class="kicker">Guia de meteorologia para corrida</p>
+                <h1>Veste-te para o segundo quilómetro, não para a porta da tua casa.</h1>
+                <p class="hero-copy">Correr aquece-te depressa. A armadilha é vestir-te para o primeiro minuto ao ar livre e passar o resto da corrida suado, pegajoso ou a carregar uma camada de que nunca precisaste.</p>
+            </div>
+            <div class="phone-stage">
+                <div class="phone-frame">
+                    <img src="/screenshots/running-weather.jpg" alt="Captura de ecrã do Route Companion com meteorologia para corrida e sugestão de roupa" width="590" height="1280">
+                </div>
+            </div>
+        </header>
+
+        <main class="guide-grid">
+            <article class="article">
+                <a class="guide-row tool-next" href="/pt-pt/tools/route-weather.html">
+                    <strong>Já tens um percurso?</strong>
+                    <span>Consulta a meteorologia ao longo do percurso e descobre o que vestir</span>
+                </a>
+                <section class="section" id="rules">
+                    <h2>Começa mais fresco do que parece sensato.</h2>
+                    <p class="lead">Um corredor produz mais calor do que um ciclista à mesma temperatura do ar. Se te sentes perfeitamente quente antes de começares, costumas estar demasiado agasalhado quando o ritmo estabiliza.</p>
+                    <p>Os primeiros dez minutos não são a corrida toda. Veste-te para um ritmo constante e acrescenta pequenas peças para os momentos em que o frio ainda aperta:</p>
+                    <ul class="editorial-list">
+                        <li>Mãos e ouvidos no vento frio.</li>
+                        <li>Um casaco impermeável leve quando a chuva é fria ou persistente.</li>
+                        <li>A caminhada de regresso se parares longe de abrigo.</li>
+                    </ul>
+                    <ul class="editorial-list">
+                        <li>Usa o esforço como principal ajuste. Corridas leves precisam de mais roupa do que treinos intensos.</li>
+                        <li>Mantém as peças removíveis pequenas: luvas, fita para a cabeça, gola tubular, casaco leve.</li>
+                        <li>Para percursos de ida e volta, verifica a direção do regresso. Um vento a favor na ida pode tornar-se um vento frio de frente no regresso.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="cheat-sheet">
+                    <h2>Guia de vestuário para corrida</h2>
+                    <p>Esta tabela assume uma corrida a ritmo constante. Recuperação lenta, pernas cansadas, chuva ou paragens longas fazem-te sentir mais frio. Treino de ritmo e subidas fazem-te sentir mais quente.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sensação térmica</th>
+                                    <th>Equipamento típico</th>
+                                    <th>Traz ou verifica</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Sensação térmica">25°C+<span class="temp-alt">77°F+</span></td>
+                                    <td data-label="Equipamento típico">Camisola de alças leve ou t-shirt, calções, boné ou óculos de sol.</td>
+                                    <td data-label="Traz ou verifica">Acesso a água, protetor solar, sombra no percurso.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sensação térmica">18-25°C<span class="temp-alt">64-77°F</span></td>
+                                    <td data-label="Equipamento típico">Manga curta ou camisola de alças, calções.</td>
+                                    <td data-label="Traz ou verifica">Equipamento simples. Verifica o sol, a humidade e a duração da corrida.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sensação térmica">12-18°C<span class="temp-alt">54-64°F</span></td>
+                                    <td data-label="Equipamento típico">Manga curta ou manga comprida leve, calções.</td>
+                                    <td data-label="Traz ou verifica">Luvas finas ou fita para a cabeça, só se houver vento ou o ritmo for tranquilo.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sensação térmica">7-12°C<span class="temp-alt">45-54°F</span></td>
+                                    <td data-label="Equipamento típico">Manga comprida, calções ou collants leves.</td>
+                                    <td data-label="Traz ou verifica">Luvas, fita para a cabeça e casaco leve se o vento ou os aguaceiros forem prováveis.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sensação térmica">0-7°C<span class="temp-alt">32-45°F</span></td>
+                                    <td data-label="Equipamento típico">Manga comprida, collants, luvas, fita para a cabeça ou gorro.</td>
+                                    <td data-label="Traz ou verifica">Camada corta-vento se estiveres exposto, gola tubular se o vento for frio, verificação do piso se houver gelo.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sensação térmica">Abaixo dos 0°C<span class="temp-alt">Abaixo dos 32°F</span></td>
+                                    <td data-label="Equipamento típico">Camisola térmica, collants, luvas quentes, proteção para a cabeça e as orelhas.</td>
+                                    <td data-label="Traz ou verifica">Dia, luvas quentes, cobertura da cabeça/orelha, verificação da superfície.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="section-note">Os corredores precisam geralmente de menos roupa do que os ciclistas porque há menos frio induzido pela velocidade e mais calor constante devido ao esforço.</p>
+                </section>
+
+                <section class="section" id="rain-wind">
+                    <h2>A chuva e o vento ditam os extras.</h2>
+                    <p>Chuva fraca numa corrida com temperatura amena pode ser tolerável com roupa respirável. A chuva fria é diferente. Quando o tecido fica molhado e o vento aumenta, as mãos, as orelhas e a temperatura do corpo tornam-se o problema.</p>
+                    <ul class="editorial-list">
+                        <li>Se a chuva for breve e fraca, um casaco impermeável pode ser mais um incómodo do que uma ajuda.</li>
+                        <li>Se a chuva for fria ou persistente, leva uma camada leve impermeável ou corta-vento.</li>
+                        <li>Se o vento for forte, protege a frente do corpo e cobre as mãos cedo.</li>
+                        <li>Se puderes parar longe de casa, veste-te também para a caminhada de regresso.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="dark">
+                    <h2>As corridas noturnas precisam de uma verificação separada.</h2>
+                    <p>A visibilidade não é roupa no sentido estrito, mas pertence à mesma decisão pré-corrida. Escuro, nevoeiro, estradas molhadas e sol baixo alteram a tua visibilidade para condutores e outros utilizadores da via.</p>
+                    <ul class="editorial-list">
+                        <li>Usa detalhes refletores ou uma luz quando o percurso incluir estradas, travessias ou caminhos partilhados.</li>
+                        <li>Verifica se o regresso é depois do pôr do sol, e não só a partida.</li>
+                        <li>Usa equipamento mais visível quando a chuva ou nevoeiro tornam o contraste pior.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="app">
+                    <h2>Como o Route Companion se ajusta para corrida</h2>
+                    <p>O Route Companion usa a mesma ideia de meteorologia do percurso para a corrida: o tempo por localização e hora prevista, não apenas a previsão de uma cidade. O modelo de roupa lê a sensação térmica, o vento, a probabilidade e a quantidade de chuva, o UV, a luz do dia, o nevoeiro, o modo de atividade e a tua preferência por frio ou calor.</p>
+                    <p>O modo de corrida não é o modo de ciclismo com outro nome. Assume que os corredores geram mais calor e são menos afetados pelo frio provocado pela velocidade, por isso os limites de roupa são mais leves. Qualquer ajuste extra de arrefecimento pelo vento, além da sensação térmica da previsão, é aplicado com cerca de metade da intensidade do ciclismo, porque os corredores se movem mais devagar e criam menos fluxo de ar próprio. Também retira peças específicas de ciclismo, como coletes corta-vento, manguitos, perneiras, cobre-sapatos e luzes de bicicleta.</p>
+                    <p>Usa-o como verificação rápida antes de correres, sobretudo quando o tempo muda ao longo do percurso ou entre a partida e o regresso.</p>
+                    <div class="button-row">
+                        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Descarrega Route Companion</a>
+                        <a class="btn btn-secondary" href="/pt-pt/guides/cycling-weather-clothing.html">Compara equipamento de ciclismo</a>
+                    </div>
+                </section>
+
+                <section class="section" id="sources">
+                    <h2>O que a app usa</h2>
+                    <p>O modo de corrida usa o mesmo processo de meteorologia do percurso que o ciclismo, mas as regras de roupa mudam. Assume que os corredores geram mais calor e são menos afetados pelo frio provocado pela velocidade, e depois verifica a sensação térmica, o vento, a probabilidade e a quantidade de chuva, o UV, a luz do dia, o nevoeiro e a tua preferência por frio ou calor.</p>
+                    <p>Não conhece planos de ritmo, o piso do trilho, abrigos nem se vais parar por muito tempo. Isso continua a ser decidido na verificação final antes de partires.</p>
+                    <p class="reference-note">Notas de referência: o Route Companion usa dados de previsão para calcular a meteorologia do percurso mostrada na app. Para saberes mais sobre termos como «sensação térmica» e arrefecimento pelo vento, consulta: <a href="https://www.metoffice.gov.uk/weather/guides/what-is-feels-like-temperature">UK Met Office</a> e <a href="https://www.weather.gov/safety/cold-wind-chill-chart">NOAA / Serviço Meteorológico Nacional</a>.</p>
+                </section>
+            </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Relacionados</h2>
+                <div class="related-links">
+                    <a href="/pt-pt/tools/route-weather.html">Ferramenta de meteorologia do percurso</a>
+                    <a href="/pt-pt/guides/cycling-weather-clothing.html">Equipamento de ciclismo</a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/pt-pt/">Início</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/tools/">Ferramentas</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/guides/">Guias</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Imprensa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Política de privacidade</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termos de utilização</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Apoio</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+
+
+</body></html>

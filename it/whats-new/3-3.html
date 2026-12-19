@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="it"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novità della 3.3: viaggi di più giorni e superficie sul percorso | Route Companion</title>
+    <meta name="description" content="Le novità di Route Companion 3.3: dividi un percorso in giorni, scegli un alloggio per ogni notte e guarda la superficie lungo la linea del percorso.">
+    <link rel="canonical" href="https://routecompanion.app/it/whats-new/3-3.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/whats-new/3-3.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/whats-new/3-3.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/whats-new/3-3.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/whats-new/3-3.html">
+    <meta property="og:title" content="Novità della 3.3: viaggi di più giorni e superficie sul percorso">
+    <meta property="og:description" content="Viaggi di più giorni e la superficie lungo la linea del tuo percorso">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/multi-day-days.jpg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-10-20","dateModified":"2026-10-20","headline":"Novità della 3.3","description":"Le novità di Route Companion 3.3: dividi un percorso in giorni, scegli un alloggio per ogni notte e guarda la superficie lungo la linea del percorso.","author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/it/whats-new/3-3.html"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routecompanion.app/it/"},{"@type":"ListItem","position":2,"name":"Novità","item":"https://routecompanion.app/it/whats-new/"},{"@type":"ListItem","position":3,"name":"Novità della 3.3","item":"https://routecompanion.app/it/whats-new/3-3.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navigazione del sito">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/it/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/it/tools/">Strumenti</a>
+                    <a href="/it/guides/">Guide</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aspetto">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Come il sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modalità chiara<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modalità scura<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/it/whats-new/">Novità</a><span>Novità della 3.3</span></p>
+        <header class="hero hero-single">
+            <div>
+                <p class="kicker">Versione 3.3</p>
+                <h1>Novità della 3.3</h1>
+                <p class="hero-copy">Pianifica un viaggio di più giorni e guarda dove il tuo percorso è asfaltato e dove no.</p>
+            </div>
+        </header>
+
+        <main class="guide-grid">
+            <article class="article">
+                <section class="section" id="trips">
+                    <div class="feature-row">
+                        <div class="feature-copy">
+                            <h2>Viaggi di più giorni</h2>
+                            <p>Dividi un percorso in giorni e scegli un alloggio per ogni notte. Ogni giorno indica distanza, dislivello positivo e tempo in sella, e il viaggio salvato contiene un percorso per ogni giorno.</p>
+                            <div class="button-row">
+                        <a class="btn btn-secondary" href="/guides/multi-day-trips.html">Leggi la guida (in inglese): pianificare un viaggio di più giorni</a>
+                    </div>
+                        </div>
+                        <figure class="feature-media">
+                            <video class="feature-video" controls="" muted="" loop="" playsinline="" preload="metadata" poster="/assets/multiday-3-3-poster.jpg" width="720" height="900" aria-label="Route Companion pianifica un viaggio da Zurigo a Innsbruck: dividere il percorso in giorni, trovare un letto vicino alla fine di ogni giornata, aprire il sito dell’hotel e arrivare fino alla porta" data-autoplay-unless-reduced-motion="">
+                                <source src="/assets/multiday-3-3.webm" type="video/webm">
+                                <source src="/assets/multiday-3-3.mp4" type="video/mp4">
+                                Il tuo browser non può riprodurre questo video.
+                            </video>
+                            <figcaption>Da Zurigo a Innsbruck, con didascalie in inglese</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="section" id="surface">
+                    <div class="feature-row feature-row-reverse">
+                        <div class="feature-copy">
+                            <h2>Superficie sul percorso</h2>
+                            <p>La linea del percorso prende il colore del fondo sottostante, così vedi dove inizia il gravel prima di arrivarci. La legenda delle superfici mostra quanta strada il percorso fa su ogni fondo.</p>
+                            <div class="button-row">
+                        <a class="btn btn-secondary" href="/guides/route-surface.html">Leggi la guida (in inglese): vedere la superficie del tuo percorso</a>
+                    </div>
+                        </div>
+                        <figure class="feature-media">
+                            <div class="phone-frame">
+                                <picture>
+                                <source srcset="/screenshots/surface-key.webp" type="image/webp">
+                                <img src="/screenshots/surface-key.jpg" alt="Mappa di Route Companion con la legenda delle superfici aperta per Siena–Montalcino: asfaltato 26,7 km, gravel 16,1 km, sterrato 4,3 km, acciottolato 332 m" width="640" height="1391" loading="lazy" decoding="async">
+                            </picture>
+                            </div>
+                            <figcaption>La legenda delle superfici per Siena–Montalcino</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="section" id="feedback">
+                    <h2>Dicci cosa ne pensi</h2>
+                    <p>Domande o idee sulla 3.3? Partecipa alla discussione su r/RouteCompanion.</p>
+                    <div class="button-row">
+                        <a class="btn btn-primary" href="https://www.reddit.com/r/RouteCompanion/comments/1x6w4m2/33_plan_a_multiday_trip_and_see_the_surface_on/" rel="noopener" target="_blank">Apri il post sulla 3.3 su Reddit</a>
+                    </div>
+                </section>
+            </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Correlati</h2>
+                <div class="related-links">
+                    <a href="/guides/multi-day-trips.html">Pianifica un viaggio di più giorni (in inglese)</a>
+                    <a href="/guides/route-surface.html">Guarda la superficie del tuo percorso (in inglese)</a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/it/">Home</a>
+                <span class="dot">·</span>
+                <a href="/it/tools/">Strumenti</a>
+                <span class="dot">·</span>
+                <a href="/it/guides/">Guide</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Stampa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Informativa sulla privacy</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termini di servizio</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Supporto</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Tutti i diritti riservati.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script>
+        (function () {
+            var video = document.querySelector('video[data-autoplay-unless-reduced-motion]');
+            if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var play = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) { if (e.isIntersecting) play(); else video.pause(); });
+                }, { threshold: 0.4 }).observe(video);
+            } else {
+                play();
+            }
+        })();
+    </script>
+
+
+</body></html>

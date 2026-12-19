@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de pressão dos pneus para bicicletas de estrada (25/28/30 mm) | Route Companion</title>
+    <meta name="description" content="Calculadora gratuita de pressão dos pneus para bicicletas de estrada. Pressão à frente e atrás, em psi e bar, para pneus de 25, 28 e 30 mm, a partir do peso do ciclista e da configuração, com base no método de 15% de deformação do pneu e não no máximo indicado no flanco.">
+    <link rel="canonical" href="https://routecompanion.app/pt-pt/tools/tyre-pressure/road.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/tools/tyre-pressure/road.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/tools/tyre-pressure/road.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/tools/tyre-pressure/road.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/tools/tyre-pressure/road.html">
+    <meta property="og:title" content="Calculadora de pressão dos pneus para bicicletas de estrada (25/28/30 mm)">
+    <meta property="og:description" content="A pressão impressa no flanco é um limite, não uma recomendação, e quase sempre é demasiado alta. Usa antes valores à frente e atrás adaptados ao teu peso e à largura dos pneus.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://routecompanion.app/pt-pt/tools/tyre-pressure/road.html">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <style>
+      .ref-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.98rem; }
+      .ref-table th, .ref-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+      .ref-table thead th { color: var(--text-secondary); font-weight: 600; }
+      .ref-table .bar-unit { color: var(--text-secondary); }
+      .sibling-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .sibling-tools a { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 999px; text-decoration: none; }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de pressão dos pneus de bicicleta de estrada","url":"https://routecompanion.app/pt-pt/tools/tyre-pressure/road.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que pressão devo utilizar em pneus de estrada de 28 mm?","acceptedAnswer":{"@type":"Answer","text":"Para um ciclista de 70 kg com 10 kg de bicicleta e equipamento (80 kg no total) e pneus tubeless de 28 mm, cerca de 65 psi à frente e 69 psi atrás em asfalto normal são um bom ponto de partida. Os ciclistas mais pesados precisam de mais pressão e os pneus mais largos, de menos. Usa a calculadora para obteres um valor adaptado ao teu peso e à largura dos pneus."}},{"@type":"Question","name":"100 psi é demasiado alto para pneus de estrada?","acceptedAnswer":{"@type":"Answer","text":"Para a maioria dos ciclistas com pneus de 28 mm ou mais largos, sim. 100 psi está acima do ponto em que o pneu deixa de absorver a estrada e começa a saltar, o que é mais lento e mais duro. Só faz sentido para ciclistas muito pesados com pneus estreitos."}},{"@type":"Question","name":"A pressão dos pneus de estrada deve ser diferente à frente e atrás?","acceptedAnswer":{"@type":"Answer","text":"Sim. A roda traseira suporta mais do teu peso do que a da frente, por isso precisa de alguns psi a mais para atingir a mesma deformação do pneu. Com pressões iguais, a frente fica ligeiramente demasiado cheia."}},{"@type":"Question","name":"25 vs 28 vs 30 mm: em que medida a largura altera a pressão?","acceptedAnswer":{"@type":"Answer","text":"Bastante. Cada aumento de largura acrescenta volume de ar, pelo que o mesmo ciclista pode baixar vários psi ao passar de 25 para 28 e para 30 mm. É por isso, em grande parte, que os pneus tubeless de estrada mais largos parecem rápidos e confortáveis. Introduz a largura real para obteres um valor preciso."}},{"@type":"Question","name":"Tubeless ou câmara de ar na estrada: faz diferença?","acceptedAnswer":{"@type":"Answer","text":"Sim. Uma câmara de ar pode sofrer um furo por compressão, por isso uma câmara de butil precisa de cerca de 13% mais pressão do que o mesmo pneu tubeless em asfalto normal. Seleciona a tua configuração na calculadora e ela ajusta-se."}}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-pt/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://routecompanion.app/pt-pt/tools/"},{"@type":"ListItem","position":3,"name":"Pressão dos pneus","item":"https://routecompanion.app/pt-pt/tools/tyre-pressure.html"},{"@type":"ListItem","position":4,"name":"Calculadora de pressão dos pneus de bicicleta de estrada","item":"https://routecompanion.app/pt-pt/tools/tyre-pressure/road.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navegação no site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/pt-pt/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/pt-pt/tools/" aria-current="page">Ferramentas</a>
+                    <a href="/pt-pt/guides/">Guias</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/pt-pt/tools/">Ferramentas</a><a href="/pt-pt/tools/tyre-pressure.html">Pressão dos pneus</a><span>Bicicleta de estrada</span></p>
+        <header class="tool-hero">
+            <div>
+                <h1>Calculadora de pressão dos pneus de bicicleta de estrada</h1>
+                <p class="hero-copy">A pressão impressa no flanco é um limite, não uma recomendação, e quase sempre é demasiado alta. Usa antes valores à frente e atrás adaptados ao teu peso e à largura dos pneus.</p>
+            </div>
+            <div class="tool-mascot" id="tool-mascot" aria-hidden="true"></div>
+        </header>
+
+        <main>
+            <div class="tool-app">
+                <div id="tool-root">
+                    <div class="tool-loading">A carregar a calculadora…</div>
+                </div>
+                <noscript><p class="tool-error">Esta calculadora precisa de JavaScript. Tudo corre no teu browser. Nada é carregado.</p></noscript>
+            </div>
+
+            <section class="section">
+                <h2>Quanta pressão para a estrada?</h2>
+                <p>Se aprendeste a encher pneus de estrada na era dos 23 mm e 120 psi, está na altura de atualizar os hábitos. Os pneus modernos são mais largos, com 28 e 30 mm já como norma, e os dados mostram que pressões mais baixas rolam mais depressa em asfalto real. Acima da pressão ideal, o pneu deixa de absorver a textura do piso e começa a saltar, roubando velocidade e castigando-te as mãos e as costas.</p>
+                <p>Esta calculadora escolhe a pressão a que cada pneu se deforma cerca de 15% sob a carga que transporta, a regra prática dos fabricantes de pneus para equilibrar a resistência ao rolamento, o conforto e a proteção contra furos por compressão. A roda da frente e a de trás recebem valores diferentes porque transportam cargas diferentes. É o mesmo cálculo usado na app Route Companion, testado com medições de pneus publicadas, e tende de propósito a ficar ligeiramente abaixo: em estradas reais, alguns psi a menos quase não custam nada, enquanto alguns psi a mais custam conforto e velocidade.</p>
+            </section>
+
+            <section class="section">
+                <h2>Pressões típicas de estrada por peso do ciclista</h2>
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>Ciclista (incl. bicicleta + equipamento)</th><th>Dianteira</th><th>Traseira</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>60 kg</td><td>48,5 psi <span class="bar-unit">/ 3,3 bar</span></td><td>51,5 psi <span class="bar-unit">/ 3,6 bar</span></td></tr>
+                        <tr><td>70 kg</td><td>57 psi <span class="bar-unit">/ 3,9 bar</span></td><td>60,5 psi <span class="bar-unit">/ 4,2 bar</span></td></tr>
+                        <tr><td>80 kg</td><td>65 psi <span class="bar-unit">/ 4,5 bar</span></td><td>69 psi <span class="bar-unit">/ 4,8 bar</span></td></tr>
+                        <tr><td>90 kg</td><td>73 psi <span class="bar-unit">/ 5,0 bar</span></td><td>77,5 psi <span class="bar-unit">/ 5,3 bar</span></td></tr>
+                        <tr><td>100 kg</td><td>81 psi <span class="bar-unit">/ 5,6 bar</span></td><td>86 psi <span class="bar-unit">/ 5,9 bar</span></td></tr>
+                    </tbody>
+                </table>
+                <p class="field-hint" style="margin-top:10px;">Pontos de partida para um pneu tubeless de 28 mm em asfalto normal, a ritmo constante e com rodas 700c. Pneus mais largos e estradas mais irregulares pedem menos pressão; usa a calculadora acima para a ajustares à tua configuração.</p>
+            </section>
+
+            <section class="section">
+                <h2>Ajusta à estrada</h2>
+                <table class="ref-table">
+                    <tbody>
+                        <tr><td><strong>Asfalto liso e novo</strong></td><td>Podes acrescentar uns psi à base se preferires uma sensação mais firme.</td></tr>
+                        <tr><td><strong>Estradas normais, com remendos</strong></td><td>Usa o valor da calculadora tal como está.</td></tr>
+                        <tr><td><strong>Rugoso, asfalto granulado, molhado</strong></td><td>Baixa 2–4 psi para ganhares aderência e conforto; quando o piso fica irregular, menos pressão também rola mais depressa.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>Perguntas comuns</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Que pressão devo utilizar em pneus de estrada de 28 mm?</summary>
+                        <p>Para um ciclista de 70 kg com 10 kg de bicicleta e equipamento (80 kg no total) e pneus tubeless de 28 mm, cerca de 65 psi à frente e 69 psi atrás em asfalto normal são um bom ponto de partida. Os ciclistas mais pesados precisam de mais pressão e os pneus mais largos, de menos. Usa a calculadora para obteres um valor adaptado ao teu peso e à largura dos pneus.</p>
+                    </details>
+                    <details>
+                        <summary>100 psi é demasiado alto para pneus de estrada?</summary>
+                        <p>Para a maioria dos ciclistas com pneus de 28 mm ou mais largos, sim. 100 psi está acima do ponto em que o pneu deixa de absorver a estrada e começa a saltar, o que é mais lento e mais duro. Só faz sentido para ciclistas muito pesados com pneus estreitos.</p>
+                    </details>
+                    <details>
+                        <summary>A pressão dos pneus de estrada deve ser diferente à frente e atrás?</summary>
+                        <p>Sim. A roda traseira suporta mais do teu peso do que a da frente, por isso precisa de alguns psi a mais para atingir a mesma deformação do pneu. Com pressões iguais, a frente fica ligeiramente demasiado cheia.</p>
+                    </details>
+                    <details>
+                        <summary>25 vs 28 vs 30 mm: em que medida a largura altera a pressão?</summary>
+                        <p>Bastante. Cada aumento de largura acrescenta volume de ar, pelo que o mesmo ciclista pode baixar vários psi ao passar de 25 para 28 e para 30 mm. É por isso, em grande parte, que os pneus tubeless de estrada mais largos parecem rápidos e confortáveis. Introduz a largura real para obteres um valor preciso.</p>
+                    </details>
+                    <details>
+                        <summary>Tubeless ou câmara de ar na estrada: faz diferença?</summary>
+                        <p>Sim. Uma câmara de ar pode sofrer um furo por compressão, por isso uma câmara de butil precisa de cerca de 13% mais pressão do que o mesmo pneu tubeless em asfalto normal. Seleciona a tua configuração na calculadora e ela ajusta-se.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Outras disciplinas</h2>
+                <div class="sibling-tools">
+                    <a href="/pt-pt/tools/tyre-pressure/road.html">Estrada</a>
+                    <a href="/pt-pt/tools/tyre-pressure/gravel.html">Gravilha</a>
+                    <a href="/pt-pt/tools/tyre-pressure/mtb.html">BTT</a>
+                    <a href="/pt-pt/tools/tyre-pressure.html">Todas as configurações e cicloturismo</a>
+                </div>
+            </section>
+
+            <section class="tool-cta">
+                <div>
+                    <h2>Afina a pressão para o percurso, não apenas para a bicicleta.</h2>
+                    <p>A app Route Companion aplica o mesmo cálculo aos percursos que realmente fazes e coloca o valor na checklist antes da partida, junto da meteorologia, da roupa e da nutrição. Ajusta os pneus para o dia e segue viagem.</p>
+                </div>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">Descarrega a app</a>
+            </section>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/pt-pt/">Início</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/tools/">Ferramentas</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/guides/">Guias</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Imprensa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Política de privacidade</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termos de utilização</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Apoio</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script>
+      // Pre-set the shared calculator to this discipline (canonical stays clean).
+      if (!location.search) history.replaceState(null, '', location.pathname + '?cat=road&fw=28&surf=normal-pavement');
+    </script>
+    <script type="module" src="/tools/assets/tyre-pressure.js"></script>
+
+
+</body></html>

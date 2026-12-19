@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrição e hidratação no ciclismo: o que levar em pedais longos | Route Companion</title>
+    <meta name="description" content="Notas sobre nutrição e hidratação no ciclismo: carboidratos por hora, garrafas, mistura caseira para beber, lacunas de reabastecimento e o que levar para pedais mais longos.">
+    <link rel="canonical" href="https://routecompanion.app/pt-br/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/cycling-fueling.html">
+    <meta property="og:title" content="Nutrição e hidratação no ciclismo: o que levar em pedais longos">
+    <meta property="og:description" content="Carboidratos por hora, líquidos por hora, mistura barata para beber e planejamento de paradas para água de acordo com a rota.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/3.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-06-01","dateModified":"2026-08-20","headline":"Nutrição e hidratação no ciclismo: o que levar em pedais longos","description":"Notas sobre nutrição e hidratação no ciclismo: carboidratos por hora, garrafas, mistura caseira para beber, lacunas de reabastecimento e o que levar para pedais mais longos.","author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/pt-br/guides/cycling-fueling.html"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://routecompanion.app/guides/"},{"@type":"ListItem","position":3,"name":"Nutrição e hidratação para ciclismo","item":"https://routecompanion.app/pt-br/guides/cycling-fueling.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navegação no site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/pt-br/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/pt-br/tools/">Ferramentas</a>
+                    <a href="/pt-br/guides/" aria-current="page">Guias</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/pt-br/guides/">Guias</a><span>Nutrição e hidratação para ciclismo</span></p>
+        <header class="hero">
+            <div>
+                <p class="kicker">Guia de nutrição</p>
+                <h1>Prepare-se para a rota que você realmente vai pedalar.</h1>
+                <p class="hero-copy">A falta de energia raramente começa quando você se sente vazio. Ela começa antes, quando você levou comida para a distância, mas ignorou o calor, a subida, o vento contra ou os 40 km entre lojas abertas.</p>
+            </div>
+            <div class="phone-stage">
+                <div class="phone-frame">
+                    <img src="/screenshots/3.png" alt="Captura de tela da tela Nutrição do Route Companion" width="640" height="1387">
+                </div>
+            </div>
+        </header>
+
+        <main class="guide-grid">
+            <article class="article">
+                <a class="guide-row tool-next" href="/pt-br/tools/fueling.html">
+                    <strong>Quer o plano para o seu próximo pedal?</strong>
+                    <span>Use a calculadora de nutrição gratuita</span>
+                </a>
+                <section class="section" id="ranges">
+                    <h2>Use faixas, não números mágicos.</h2>
+                    <p class="lead">A nutrição depende de esforço, duração, calor, tolerância do estômago e do que você comeu antes de sair. A ideia não é acertar um número perfeito, e sim evitar levar pouco e depois esperar que uma garrafa e uma barra amassada deem conta de um pedal que pedia mais.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pedal</th>
+                                    <th>Carboidratos</th>
+                                    <th>Líquido</th>
+                                    <th>Pontos de atenção</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Pedal">Menos de 60 minutos</td>
+                                    <td data-label="Carboidratos">Frequentemente opcional se você comeu normalmente.</td>
+                                    <td data-label="Líquido">Hidrate-se conforme necessário.</td>
+                                    <td data-label="Pontos de atenção">Leve algo pequeno se o pedal puder chegar a duas horas.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Pedal">1-2,5 horas</td>
+                                    <td data-label="Carboidratos">Cerca de 30 a 60 g por hora para esforço de resistência constante.</td>
+                                    <td data-label="Líquido">Cerca de 0,4 a 0,75 L por hora, dependendo do clima e de quanto você sua.</td>
+                                    <td data-label="Pontos de atenção">Uma garrafa com mistura e um lanche costumam bastar.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Pedal">2,5+ horas</td>
+                                    <td data-label="Carboidratos">Geralmente 60-90 g/hora se o seu intestino estiver treinado para isso, usando uma mistura de glicose e frutose (cerca de 2:1).</td>
+                                    <td data-label="Líquido">Espere mais garrafas em calor ou umidade.</td>
+                                    <td data-label="Pontos de atenção">Planeje paradas para beber água antes de precisar.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Pedal">Corrida de alta intensidade ou treino bem duro</td>
+                                    <td data-label="Carboidratos">Metas mais altas podem funcionar, mas devem ser praticadas primeiro.</td>
+                                    <td data-label="Líquido">Ajuste a ingestão de líquidos ao quanto você sua, na medida do possível.</td>
+                                    <td data-label="Pontos de atenção">Não teste uma mistura para beber nova ou uma combinação nova de géis no dia da prova.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Duas notas sobre a hidratação. Em condições de calor intenso, um esforço duro pode ultrapassar 1 L/hora, portanto, não trate nenhum número como um limite rígido. Mas não force a ingestão de líquidos: beba quando sentir sede e procure substituir o que perde, pois beber em excesso apenas água tem os seus próprios riscos. E quando o pedal fica quente ou longo, o sal importa tanto quanto a água. Adicione uma pitada de sódio ou um comprimido de eletrólitos para que não seja apenas água o que você ingere.</p>
+                    <p>O plano precisa sobreviver ao contato com a rota:</p>
+                    <ul class="editorial-list">
+                        <li>Defina uma meta de carboidratos que você consegue aguentar.</li>
+                        <li>Decida quantas garrafas você consegue carregar.</li>
+                        <li>Procure o primeiro ponto em que o plano falha. É ali que deve ser a parada.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="cheap-mix">
+                    <h2>Uma mistura para beber barata não é um rebaixamento.</h2>
+                    <p>Você não precisa de géis caros para todo pedal comum. A nutrição esportiva embalada é prática, principalmente em competições, mas açúcar e sal cobrem muito bem boa parte dos dias de treino.</p>
+                    <div class="recipe-panel">
+                        <h3>Mistura simples para a garrafa</h3>
+                        <p>Para uma garrafa de 500 ml, experimente 30 g de açúcar comum, de uma pitada pequena a 1/8 de colher de chá de sal de mesa, água e limão ou suco concentrado para dar sabor. Para 750 ml, use cerca de 45 g de açúcar e uma pitada um pouco maior de sal. Agite bem, prove e deixe mais fraca se o seu estômago reclamar.</p>
+                    </div>
+                    <p>O açúcar de mesa é sacarose, que se divide em glicose e frutose. Essa mistura importa acima de aproximadamente 60 g/hora. A glicose sozinha satura a via de absorção do intestino perto de 60 g/hora, então chegar a 80-90 g/hora exige um segundo açúcar (frutose, geralmente cerca de 2:1 de glicose para frutose); o resto só fica parado no estômago. Se você busca metas altas de carboidratos, treine o intestino aos poucos e não presuma que a garrafa mais forte é a melhor.</p>
+                    <ul class="editorial-list">
+                        <li>Para pedais leves, uma mistura mais fraca junto com comida de verdade costuma ser melhor do que xarope.</li>
+                        <li>Para pedais difíceis ou longos, coloque parte dos carboidratos nas garrafas e parte na comida.</li>
+                        <li>Para pedais no calor, marque pontos de reabastecimento antes dos trechos expostos.</li>
+                        <li>Em rotas remotas, leve calorias extras que você possa comer sem água.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="pack">
+                    <h2>Leve o suficiente sem encher todos os bolsos.</h2>
+                    <p>Combine opções rápidas com comida de verdade. Géis são compactos e previsíveis. Bananas, bolinhos de arroz, barras, biscoitos, sanduíches e doces podem ser mais fáceis de continuar comendo em pedais longos e constantes.</p>
+                    <p>Deixe géis e outras opções rápidas para quando mastigar incomoda: subidas, trechos intensos em grupo ou a última hora de cansaço. Use comida sólida quando o ritmo permitir comer com calma. E leve um item extra que você não pretende comer. Ele serve para um comércio fechado, um erro de rota, um vento contra mais longo do que o previsto ou um amigo que levou comida de menos.</p>
+                </section>
+
+                <section class="section" id="water">
+                    <h2>Planejar a nutrição também é planejar as paradas</h2>
+                    <p>A maioria dos planos de nutrição que falham não falha na planilha. Falha na logística: a loja está fechada, a fonte ficou para trás, a próxima cidade está mais longe do que parecia ou o trecho quente começa antes do reabastecimento.</p>
+                    <ul class="editorial-list">
+                        <li>Marque pontos de reabastecimento antes de subidas longas e seções expostas ao calor.</li>
+                        <li>Confira se a rota tem um trecho longo entre vilarejos.</li>
+                        <li>Leve mais calorias secas quando os reabastecimentos forem incertos.</li>
+                        <li>Dependendo do país, procure postos de gasolina, cafés, supermercados, torneiras públicas, cemitérios e estações de trem.</li>
+                    </ul>
+                    <p>É aqui que planejar com base na rota faz diferença. “Perto de mim” pode mostrar uma parada que ficou para trás. Na bike, a parada que importa é a próxima que você realmente vai alcançar.</p>
+                </section>
+
+                <section class="section" id="app">
+                    <h2>Como o Route Companion estima o que levar</h2>
+                    <p>A tela Nutrição usa a distância da rota, a elevação, a duração estimada, o tipo de atividade, o esforço, a temperatura média, a umidade, o vento, o tamanho da garrafa, a configuração da bebida com carboidratos e o seu perfil de alimentos selecionado.</p>
+                    <p>Começa com faixas de carboidratos baseadas no esforço, ajusta a hidratação em torno da temperatura e das condições e transforma o resultado em garrafas mais uma lista de itens para levar. Se a pedalada precisar de mais garrafas do que você pode carregar, a próxima pergunta é óbvia: onde você pode reabastecer?</p>
+                    <p>O importante não é o número exato. É perceber cedo que o pedal pede duas garrafas e um reabastecimento, e não uma garrafa e otimismo.</p>
+                    <div class="button-row">
+                        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Experimente o Fuel Your Ride</a>
+                        <a class="btn btn-secondary" href="/pt-br/guides/route-stops.html">Próximo: encontrar paradas ao longo da rota</a>
+                    </div>
+                </section>
+
+                <section class="section" id="sources">
+                    <h2>Limites e referências</h2>
+                    <p>Serve para planejar, não para nutrição de precisão. Tolerância intestinal, taxa de suor, necessidades médicas e o que você comeu antes do pedal continuam sendo pessoais.</p>
+                    <p class="reference-note">Notas de referência: as faixas de carboidratos e líquidos seguem orientações comuns de esportes de resistência da <a href="https://pubmed.ncbi.nlm.nih.gov/26920240/">Posição da ACSM / Academy of Nutrition and Dietetics / Dietitians of Canada</a> e a <a href="https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0189-4">Posicionamento da ISSN sobre o momento da ingestão de nutrientes</a>, simplificado em faixas de planejamento fáceis de usar no app.</p>
+                </section>
+            </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Relacionados</h2>
+                <div class="related-links">
+                    <a href="/guides/long-rides.html">Planeje um pedal longo (em inglês)</a>
+                    <a href="/pt-br/tools/fueling.html">Calculadora de nutrição</a>
+                    <a href="/pt-br/guides/cycling-weather-clothing.html">Equipamento para o clima</a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/pt-br/">Início</a>
+                <span class="dot">·</span>
+                <a href="/pt-br/tools/">Ferramentas</a>
+                <span class="dot">·</span>
+                <a href="/pt-br/guides/">Guias</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Imprensa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Política de Privacidade</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termos de Serviço</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Suporte</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+
+
+</body></html>
