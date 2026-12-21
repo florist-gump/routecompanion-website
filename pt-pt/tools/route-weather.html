@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteorologia de um percurso GPX: previsão ao longo do percurso, não só na partida | Route Companion</title>
+    <meta name="description" content="Arrasta um ficheiro GPX para veres a meteorologia onde vais realmente estar: temperatura, chuva e vento contrário ou favorável ao longo do percurso à tua velocidade, além do que vestir. É gratuito e corre no teu browser.">
+    <link rel="canonical" href="https://routecompanion.app/pt-pt/tools/route-weather.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/tools/route-weather.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/tools/route-weather.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/tools/route-weather.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/tools/route-weather.html">
+    <meta property="og:title" content="Meteorologia de um percurso GPX: previsão ao longo do percurso, não só na partida">
+    <meta property="og:description" content="Temperatura, chuva e vento contrário ao longo do teu percurso GPX à tua velocidade, além do que vestir. Gratuito e corre no teu browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <link rel="stylesheet" href="/tools/assets/route-weather.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Meteorologia de percurso GPX do Route Companion","url":"https://routecompanion.app/pt-pt/tools/route-weather.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Porquê verificar o tempo ao longo do percurso e não no início?","acceptedAnswer":{"@type":"Answer","text":"Numa volta longa, podes estar a horas e muitos quilómetros do ponto de partida. A previsão de uma única cidade não apanha a chuva na serra às 14:00, a descida de temperatura no planalto nem se o vento no troço exposto sopra contra ou a favor do teu sentido."}},{"@type":"Question","name":"O meu ficheiro GPX é carregado algures?","acceptedAnswer":{"@type":"Answer","text":"Não. O ficheiro é analisado inteiramente no teu browser. Apenas algumas coordenadas do percurso são enviadas para a API de meteorologia para obter previsões. O percurso nunca sai do teu dispositivo."}},{"@type":"Question","name":"Como é determinado o vento contrário ou favorável?","acceptedAnswer":{"@type":"Answer","text":"A ferramenta calcula a direção em que te deslocas em cada ponto amostrado e compara-a com a direção prevista do vento à hora a que lá chegas. O vento só conta como vento contrário ou favorável quando a componente ao longo da tua direção é suficientemente forte para se sentir mesmo. Uma brisa leve é considerada calma."}},{"@type":"Question","name":"Com que antecedência posso verificar?","acceptedAnswer":{"@type":"Answer","text":"Até 16 dias, embora, como em qualquer previsão, a precisão útil desça a partir de cerca de uma semana. Para passeios daqui a mais de alguns dias, trata-a como uma verificação de tendência e volta a ver na noite anterior."}},{"@type":"Question","name":"De onde vem a recomendação de roupa?","acceptedAnswer":{"@type":"Answer","text":"Usa o mesmo cálculo da app Route Companion: temperatura efetiva, incluindo a sensação de frio extra da velocidade a que pedalas, probabilidade de chuva, luz do dia e UV, vestido para o troço mais frio do percurso e não para a média."}}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-pt/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://routecompanion.app/pt-pt/tools/"},{"@type":"ListItem","position":3,"name":"Ferramenta de meteorologia do percurso","item":"https://routecompanion.app/pt-pt/tools/route-weather.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navegação no site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/pt-pt/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/pt-pt/tools/" aria-current="page">Ferramentas</a>
+                    <a href="/pt-pt/guides/">Guias</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/pt-pt/tools/">Ferramentas</a><span>Ferramenta de meteorologia do percurso</span></p>
+        <header class="tool-hero">
+            <div>
+                <h1>Meteorologia ao longo do percurso a partir de um GPX</h1>
+                <p class="hero-copy">Carrega um GPX para veres a previsão onde vais realmente estar: temperatura, chuva e se o vento está a favor ou contra, ponto a ponto e à tua velocidade. Inclui uma sugestão de roupa para o troço mais frio do passeio.</p>
+            </div>
+            <div class="tool-mascot" id="tool-mascot" aria-hidden="true"></div>
+        </header>
+
+        <main>
+            <div class="tool-app">
+                <div id="tool-root">
+                    <div class="tool-loading">A carregar a ferramenta…</div>
+                </div>
+                <noscript><p class="tool-error">Esta ferramenta precisa de JavaScript. Tudo corre no teu browser. O teu GPX nunca é carregado.</p></noscript>
+            </div>
+
+            <section class="section" id="how">
+                <h2>Porquê verificar o tempo ao longo do percurso?</h2>
+                <p class="lead">Num passeio mais longo, podes estar a horas e a meia região de distância do local que a tua app de meteorologia verificou.</p>
+                <p>A ferramenta recolhe pontos ao longo do teu percurso, calcula quando vais chegar a cada um à tua velocidade média e obtém a previsão para esse local e hora. Em cada ponto, compara o vento com o teu sentido de marcha para perceberes se o troço exposto vai custar ou ajudar e se o circuito rende melhor no sentido dos ponteiros do relógio.</p>
+                <p>A sugestão de roupa usa o mesmo cálculo da app Route Companion. Tem em conta o frio causado pela velocidade, porque uma previsão amena pode saber a frio a 30 km/h, e veste-te para o troço mais frio da volta, não para a média.</p>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>Perguntas comuns</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>O meu ficheiro GPX é carregado algures?</summary>
+                        <p>Não. O ficheiro é analisado inteiramente no teu browser. Apenas algumas coordenadas são enviadas para a API de meteorologia para obter previsões. O percurso nunca sai do teu dispositivo.</p>
+                    </details>
+                    <details>
+                        <summary>Como é determinado o vento contrário ou favorável?</summary>
+                        <p>A ferramenta calcula a direção em que te deslocas em cada ponto amostrado e compara-a com a direção prevista do vento à hora de chegada. O vento só conta como vento contrário ou favorável quando a componente ao longo da tua direção é suficientemente forte para se sentir. Uma brisa leve conta como calma, exatamente como na app.</p>
+                    </details>
+                    <details>
+                        <summary>Com que antecedência posso verificar?</summary>
+                        <p>Até 16 dias, embora a precisão útil desça a partir de cerca de uma semana. Para passeios mais distantes, trata-a como uma verificação de tendência e volta a ver na noite anterior.</p>
+                    </details>
+                    <details>
+                        <summary>Que formatos de ficheiro funcionam?</summary>
+                        <p>GPX na ferramenta web. A app também importa TCX e FIT e obtém percursos diretamente do Strava e do Ride with GPS.</p>
+                    </details>
+                    <details>
+                        <summary>O que devo vestir a 10°C? A 5°C?</summary>
+                        <p>Carrega o teu percurso e a ferramenta responde para as tuas condições exatas. Regra geral: a 10°C, a maioria dos ciclistas quer mangas compridas, perneiras e luvas leves; a 5°C, acrescenta uma camada térmica, luvas de inverno e cobre-sapatos. O vento e a chuva alteram estes limites; o <a href="/pt-pt/guides/cycling-weather-clothing.html">guia do que vestir</a> cobre como.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="tool-cta">
+                <div>
+                    <h2>Na app, isto faz parte de todos os percursos.</h2>
+                    <p>O Route Companion faz esta verificação em cada percurso que importas, juntamente com a nutrição e as paragens pelo caminho, e exporta tudo para o teu Garmin ou Wahoo com as paragens incluídas.</p>
+                </div>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">Descarrega a app</a>
+            </section>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/pt-pt/">Início</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/tools/">Ferramentas</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/guides/">Guias</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Imprensa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Política de privacidade</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termos de utilização</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Apoio</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script type="module" src="/tools/assets/route-weather.js"></script>
+
+
+</body></html>

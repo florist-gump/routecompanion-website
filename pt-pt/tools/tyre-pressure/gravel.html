@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="pt-PT"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de pressão dos pneus de gravilha (tubeless, por peso do ciclista) | Route Companion</title>
+    <meta name="description" content="Calculadora gratuita de pressão para bicicletas de gravel. Pressão à frente e atrás, em psi e bar, para terra compacta, gravilha solta ou terreno pedregoso, com base no peso do ciclista, na largura dos pneus e na configuração. Usa o método de 15% de deformação do pneu.">
+    <link rel="canonical" href="https://routecompanion.app/pt-pt/tools/tyre-pressure/gravel.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/tools/tyre-pressure/gravel.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/tools/tyre-pressure/gravel.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/tools/tyre-pressure/gravel.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/tools/tyre-pressure/gravel.html">
+    <meta property="og:title" content="Calculadora de pressão dos pneus de gravilha (por peso do ciclista)">
+    <meta property="og:description" content="A pressão certa para gravel é menor do que a maioria dos ciclistas usa e não é igual à frente e atrás. Obtém um valor inicial adaptado ao teu peso, à largura dos pneus e a quão solto está o piso, e afina-o a partir daí.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://routecompanion.app/pt-pt/tools/tyre-pressure/gravel.html">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <style>
+      .ref-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.98rem; }
+      .ref-table th, .ref-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+      .ref-table thead th { color: var(--text-secondary); font-weight: 600; }
+      .ref-table .bar-unit { color: var(--text-secondary); }
+      .sibling-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+      .sibling-tools a { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 999px; text-decoration: none; }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de pressão para gravel","url":"https://routecompanion.app/pt-pt/tools/tyre-pressure/gravel.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que pressão devo usar em gravel?","acceptedAnswer":{"@type":"Answer","text":"Depende do peso do ciclista, da largura dos pneus e de quão solto está o piso. Como referência aproximada, um ciclista de 75 kg com 10 kg de bicicleta e equipamento (85 kg no total) e pneus tubeless de 40 mm costuma usar cerca de 35 psi à frente e 39 psi atrás em terra compacta, e menos em gravilha solta ou terreno pedregoso. Usa a calculadora para obteres um valor adaptado à tua configuração e afina-o em ±2 psi ao longo de algumas voltas."}},{"@type":"Question","name":"Deves usar menos pressão em gravel com tubeless?","acceptedAnswer":{"@type":"Answer","text":"Sim, um pouco. Sem câmara de ar não há nada que possa furar por compressão, por isso as configurações tubeless podem usar alguns psi a menos em segurança, o que explica em grande parte porque curvam e rolam tão bem em piso irregular. Escolhe a tua configuração na calculadora e o valor ajusta-se."}},{"@type":"Question","name":"Quanto deves baixar em gravilha solta ou grossa?","acceptedAnswer":{"@type":"Answer","text":"Aproximadamente 2 psi para terreno solto sobre duro e mais 2–4 psi para terreno grosso ou rochoso, em comparação com a base de terra compacta. A pressão mais baixa permite que o pneu se adapte à superfície para dar aderência, mas se exagerares arriscas batidas na jante e perdas de ar."}},{"@type":"Question","name":"A largura do pneu altera muito a pressão?","acceptedAnswer":{"@type":"Answer","text":"Bastante. Um pneu mais largo contém mais ar, pelo que precisa de menos pressão para dar o mesmo suporte: com o mesmo peso, um pneu de 45 mm usa bastante menos pressão do que um de 38 mm. Introduz a largura real medida, que numa jante moderna costuma ser 1–2 mm maior do que o valor indicado no pneu."}},{"@type":"Question","name":"As jantes hookless para gravel limitam a pressão?","acceptedAnswer":{"@type":"Answer","text":"Sim. As jantes hookless (de lateral reta) estão limitadas a 72,5 psi (5 bar) pelas orientações da ETRTO, e muitas combinações têm limites inferiores. Em gravel, normalmente ficas bem abaixo desse valor, mas assinala a opção hookless para a calculadora limitar o resultado e avisar-te."}}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://routecompanion.app/pt-pt/"},{"@type":"ListItem","position":2,"name":"Ferramentas","item":"https://routecompanion.app/pt-pt/tools/"},{"@type":"ListItem","position":3,"name":"Pressão dos pneus","item":"https://routecompanion.app/pt-pt/tools/tyre-pressure.html"},{"@type":"ListItem","position":4,"name":"Calculadora de pressão para gravel","item":"https://routecompanion.app/pt-pt/tools/tyre-pressure/gravel.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navegação no site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/pt-pt/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/pt-pt/tools/" aria-current="page">Ferramentas</a>
+                    <a href="/pt-pt/guides/">Guias</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Aparência">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Seguir o sistema<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Modo claro<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Modo escuro<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/pt-pt/tools/">Ferramentas</a><a href="/pt-pt/tools/tyre-pressure.html">Pressão dos pneus</a><span>Gravilha</span></p>
+        <header class="tool-hero">
+            <div>
+                <h1>Calculadora de pressão para gravel</h1>
+                <p class="hero-copy">A pressão certa para gravel é menor do que a maioria dos ciclistas usa e não é igual à frente e atrás. Obtém um valor inicial adaptado ao teu peso, à largura dos pneus e a quão solto está o piso, e afina-o a partir daí.</p>
+            </div>
+            <div class="tool-mascot" id="tool-mascot" aria-hidden="true"></div>
+        </header>
+
+        <main>
+            <div class="tool-app">
+                <div id="tool-root">
+                    <div class="tool-loading">A carregar a calculadora…</div>
+                </div>
+                <noscript><p class="tool-error">Esta calculadora precisa de JavaScript. Tudo corre no teu browser. Nada é carregado.</p></noscript>
+            </div>
+
+            <section class="section">
+                <h2>Que pressão deves usar em gravel?</h2>
+                <p>No gravel, a pressão dos pneus faz toda a diferença e o valor impresso no flanco pouco ajuda. Com pressão a mais, o pneu salta no ondulado, perde precisão em piso solto e castiga-te durante horas. Com pressão a menos, arriscas perder ar nas curvas, amolgar as jantes e sentir o pneu a torcer sob carga. O ponto certo é uma faixa surpreendentemente estreita que muda com o teu peso, a largura dos pneus e a consistência do terreno.</p>
+                <p>Em gravilha, a calculadora deixa cada pneu deformar-se cerca de 16,5 a 19% sob a sua parte da carga, um pouco mais do que os 15% que usa no asfalto normal. As rodas da frente e de trás recebem parcelas diferentes do teu peso, por isso usam pressões diferentes. Igualar a deformação mantém a bicicleta estável e previsível. É o mesmo cálculo da app Route Companion, testado com dados publicados de carga e deformação, e tende de propósito a ficar ligeiramente abaixo. Em gravilha, um pneu um pouco macio rola mais depressa e agarra melhor do que um demasiado duro.</p>
+            </section>
+
+            <section class="section">
+                <h2>Pressões típicas de gravilha por peso do ciclista</h2>
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>Ciclista (incl. bicicleta + equipamento)</th><th>Dianteira</th><th>Traseira</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>60 kg</td><td>25 psi <span class="bar-unit">/ 1,7 bar</span></td><td>27,5 psi <span class="bar-unit">/ 1,9 bar</span></td></tr>
+                        <tr><td>70 kg</td><td>29 psi <span class="bar-unit">/ 2,0 bar</span></td><td>32 psi <span class="bar-unit">/ 2,2 bar</span></td></tr>
+                        <tr><td>80 kg</td><td>33 psi <span class="bar-unit">/ 2,3 bar</span></td><td>36,5 psi <span class="bar-unit">/ 2,5 bar</span></td></tr>
+                        <tr><td>90 kg</td><td>37,5 psi <span class="bar-unit">/ 2,6 bar</span></td><td>41 psi <span class="bar-unit">/ 2,8 bar</span></td></tr>
+                        <tr><td>100 kg</td><td>41,5 psi <span class="bar-unit">/ 2,9 bar</span></td><td>46 psi <span class="bar-unit">/ 3,2 bar</span></td></tr>
+                    </tbody>
+                </table>
+                <p class="field-hint" style="margin-top:10px;">Pontos de partida para um pneu tubeless de 40 mm em gravilha compactada, a ritmo constante e com rodas 700c. Baixa alguns psi em pisos soltos ou pedregosos e usa a calculadora acima para ajustares o valor à largura dos pneus e à tua configuração.</p>
+            </section>
+
+            <section class="section">
+                <h2>Ajusta ao piso</h2>
+                <table class="ref-table">
+                    <tbody>
+                        <tr><td><strong>Terra compacta / terra lisa</strong></td><td>Começa pelo valor da calculadora. Rolamento rápido e previsível.</td></tr>
+                        <tr><td><strong>Solto sobre duro, misturado</strong></td><td>Baixa cerca de 2 psi à frente e atrás para ganhares aderência na camada solta.</td></tr>
+                        <tr><td><strong>Grosso, rochoso, técnico</strong></td><td>Baixa mais 2–4 psi, mas tem atenção aos impactos na jante; adiciona um inserto se continuares a bater no fundo.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>Perguntas comuns</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Que pressão devo usar em gravel?</summary>
+                        <p>Depende do peso do ciclista, da largura dos pneus e de quão solto está o piso. Como referência aproximada, um ciclista de 75 kg com 10 kg de bicicleta e equipamento (85 kg no total) e pneus tubeless de 40 mm costuma usar cerca de 35 psi à frente e 39 psi atrás em terra compacta, e menos em gravilha solta ou terreno pedregoso. Usa a calculadora para obteres um valor adaptado à tua configuração e afina-o em ±2 psi ao longo de algumas voltas.</p>
+                    </details>
+                    <details>
+                        <summary>Deves usar menos pressão em gravel com tubeless?</summary>
+                        <p>Sim, um pouco. Sem câmara de ar não há nada que possa furar por compressão, por isso as configurações tubeless podem usar alguns psi a menos em segurança, o que explica em grande parte porque curvam e rolam tão bem em piso irregular. Escolhe a tua configuração na calculadora e o valor ajusta-se.</p>
+                    </details>
+                    <details>
+                        <summary>Quanto deves baixar em gravilha solta ou grossa?</summary>
+                        <p>Aproximadamente 2 psi para terreno solto sobre duro e mais 2–4 psi para terreno grosso ou rochoso, em comparação com a base de terra compacta. A pressão mais baixa permite que o pneu se adapte à superfície para dar aderência, mas se exagerares arriscas batidas na jante e perdas de ar.</p>
+                    </details>
+                    <details>
+                        <summary>A largura do pneu altera muito a pressão?</summary>
+                        <p>Bastante. Um pneu mais largo contém mais ar, pelo que precisa de menos pressão para dar o mesmo suporte: com o mesmo peso, um pneu de 45 mm usa bastante menos pressão do que um de 38 mm. Introduz a largura real medida, que numa jante moderna costuma ser 1–2 mm maior do que o valor indicado no pneu.</p>
+                    </details>
+                    <details>
+                        <summary>As jantes hookless para gravel limitam a pressão?</summary>
+                        <p>Sim. As jantes hookless (de lateral reta) estão limitadas a 72,5 psi (5 bar) pelas orientações da ETRTO, e muitas combinações têm limites inferiores. Em gravel, normalmente ficas bem abaixo desse valor, mas assinala a opção hookless para a calculadora limitar o resultado e avisar-te.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Outras disciplinas</h2>
+                <div class="sibling-tools">
+                    <a href="/pt-pt/tools/tyre-pressure/road.html">Estrada</a>
+                    <a href="/pt-pt/tools/tyre-pressure/gravel.html">Gravilha</a>
+                    <a href="/pt-pt/tools/tyre-pressure/mtb.html">BTT</a>
+                    <a href="/pt-pt/tools/tyre-pressure.html">Todas as configurações e cicloturismo</a>
+                </div>
+            </section>
+
+            <section class="tool-cta">
+                <div>
+                    <h2>A pressão para gravel muda com o percurso.</h2>
+                    <p>A app Route Companion lê os pisos do teu percurso, como asfalto, terra compacta e gravilha solta, e sugere uma pressão para o terreno que vais realmente percorrer. Encontras o valor na checklist antes da volta, junto da meteorologia, da roupa e da nutrição.</p>
+                </div>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">Descarrega a app</a>
+            </section>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/pt-pt/">Início</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/tools/">Ferramentas</a>
+                <span class="dot">·</span>
+                <a href="/pt-pt/guides/">Guias</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Imprensa</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Política de privacidade</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Termos de utilização</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Apoio</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Todos os direitos reservados.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script>
+      // Pre-set the shared calculator to this discipline (canonical stays clean).
+      if (!location.search) history.replaceState(null, '', location.pathname + '?cat=gravel&fw=40&surf=hardpack-gravel');
+    </script>
+    <script type="module" src="/tools/assets/tyre-pressure.js"></script>
+
+
+</body></html>
