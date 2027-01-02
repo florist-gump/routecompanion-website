@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                // The footer types its year, so it would read a year old from January.
+                var line = document.querySelector('.footer-copyright');
+                if (line) line.textContent = line.textContent.replace(/\d{4}/, new Date().getFullYear());
+                // An Android visitor cannot use the App Store, so the header offers Google Play.
+                var cta = /Android/i.test(navigator.userAgent) && document.querySelector('.nav-cta');
+                if (cta) {
+                    cta.href = 'https://play.google.com/store/apps/details?id=app.routecompanion';
+                    cta.textContent = 'Google Play';
+                }
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de ravitaillement vélo et course à pied : glucides par heure et hydratation | Route Companion</title>
+    <meta name="description" content="Calculateur de ravitaillement gratuit pour le vélo et la course à pied : glucides par heure, hydratation et liste concrète de ce qu’il faut emporter (gels, barres, bananes, bidons) selon la distance, le dénivelé, l’effort et la température.">
+    <link rel="canonical" href="https://routecompanion.app/fr/tools/fueling.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/tools/fueling.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/tools/fueling.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/tools/fueling.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/tools/fueling.html">
+    <meta property="og:title" content="Calculateur de ravitaillement vélo et course à pied : glucides par heure et hydratation">
+    <meta property="og:description" content="Ce qu’il faut manger et boire à votre prochaine sortie à vélo ou course à pied, avec une liste de produits courants à emporter. Gratuit, sans inscription.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de ravitaillement Route Companion","url":"https://routecompanion.app/fr/tools/fueling.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Combien de glucides par heure faut-il manger à vélo ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend autant de la durée que de l’intensité. De 1 à 2,5 heures, 25 à 35 g/h suffisent pour une sortie facile, et les recommandations plafonnent à 60 g/h, même en course. Au-delà de 2,5 heures, les objectifs augmentent, jusqu’à 90 g/h en course. Au-dessus d’environ 60 g/h, votre intestin a besoin d’un mélange de glucose et de fructose (environ 2:1) pour tout absorber : pour les apports élevés, prenez des produits qui combinent les deux."}},{"@type":"Question","name":"Combien faut-il boire par heure ?","acceptedAnswer":{"@type":"Answer","text":"Environ 0,4 à 0,8 L/h par temps doux, davantage par temps chaud. La transpiration varie beaucoup d’une personne à l’autre : buvez selon votre soif plutôt que de suivre un horaire imposé. Lors des journées longues ou chaudes, prévoyez aussi du sodium, pas seulement de l’eau."}},{"@type":"Question","name":"Dois-je manger pendant une sortie d’une heure ?","acceptedAnswer":{"@type":"Answer","text":"Pas grand-chose. En dessous d’une heure, de petites quantités de glucides suffisent si vous avez mangé avant de partir. Emportez un bidon, et un petit quelque chose si l’effort est intense. De 1 à 2,5 heures, le plan prévoit 25 à 60 g/h."}},{"@type":"Question","name":"Pourquoi le dénivelé change-t-il le plan ?","acceptedAnswer":{"@type":"Answer","text":"Le dénivelé ajoute de l’effort et du temps. Le calculateur convertit le dénivelé positif en distance supplémentaire équivalente pour estimer votre temps réel en mouvement, ce qui augmente le total de glucides et de liquides pour une même distance sur la carte."}},{"@type":"Question","name":"Gels ou aliments solides ?","acceptedAnswer":{"@type":"Answer","text":"Les deux fonctionnent. Les gels et les gommes énergétiques sont absorbés le plus vite et conviennent aux efforts intenses ; les aliments solides coûtent moins cher, passent mieux sur les longues sorties régulières et évitent de se lasser du goût. Le calculateur vous laisse choisir uniquement des gels, uniquement des aliments solides ou un mélange des deux, et adapte la liste de ce qu’il faut emporter."}}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://routecompanion.app/fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://routecompanion.app/fr/tools/"},{"@type":"ListItem","position":3,"name":"Calculateur de ravitaillement","item":"https://routecompanion.app/fr/tools/fueling.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navigation du site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/fr/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/fr/tools/" aria-current="page">Outils</a>
+                    <a href="/fr/guides/">Guides</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Apparence">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Comme le système<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Mode clair<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Mode sombre<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/fr/tools/">Outils</a><span>Calculateur de ravitaillement</span></p>
+        <header class="tool-hero">
+            <div>
+                <h1>Calculateur de ravitaillement</h1>
+                <p class="hero-copy">Ce qu’il faut manger et boire à votre prochaine sortie à vélo ou course à pied, avec une liste de produits courants à emporter. Calculé selon la distance, le dénivelé, l’effort et la météo.</p>
+            </div>
+            <div class="tool-mascot" id="tool-mascot" aria-hidden="true"></div>
+        </header>
+
+        <main>
+            <div class="tool-app">
+                <div id="tool-root">
+                    <div class="tool-loading">Chargement du calculateur…</div>
+                </div>
+                <noscript><p class="tool-error">Ce calculateur a besoin de JavaScript. Tout fonctionne dans votre navigateur. Rien n’est envoyé en ligne.</p></noscript>
+            </div>
+
+            <section class="section" id="how">
+                <h2>Comment le plan est calculé</h2>
+                <p class="lead">« Mangez avant d’avoir faim, buvez avant d’avoir soif » : le conseil est bon. Mais il ne dit ni combien, ni quoi mettre dans vos poches.</p>
+                <p>Le calculateur estime d’abord votre temps réel en mouvement : la distance, plus un supplément pour le dénivelé (chaque mètre de dénivelé positif revient à ajouter de la distance), à votre vitesse moyenne ou à une valeur raisonnable par défaut. La durée et l’intensité déterminent ensuite l’objectif de glucides : 25 à 60 g/h pour une sortie de 1 à 2,5 heures et jusqu’à 90 g/h pour les journées plus longues. Ces fourchettes suivent la prise de position de l’ACSM / Academy of Nutrition and Dietetics / Dietitians of Canada, un peu plus basses pour les sorties faciles. La température et la durée déterminent la quantité à boire, volontairement plafonnée à un niveau raisonnable, car boire trop d’eau pure est plus risqué qu’une légère soif.</p>
+                <p>Ensuite, il traduit ces objectifs en choses concrètes : combien de gels, de barres ou de bananes cela représente, quelle part vient de votre boisson glucidique et combien de fois il faudra remplir vos bidons en route. C’est avec ce dernier chiffre que la préparation de l’itinéraire prend de l’importance ; le <a href="/fr/guides/route-stops.html">guide des arrêts sur l’itinéraire</a> explique comment trouver de l’eau sur un itinéraire au lieu de compter sur la chance.</p>
+                <p>Pour comprendre le raisonnement derrière ces chiffres, lisez le <a href="/fr/guides/cycling-fueling.html">guide du ravitaillement à vélo</a>.</p>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>Questions fréquentes</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Combien de glucides par heure faut-il manger ?</summary>
+                        <p>Cela dépend autant de la durée que de l’intensité. De 1 à 2,5 heures, 25 à 35 g/h suffisent pour une sortie facile, et les recommandations plafonnent à 60 g/h, même en course. Au-delà de 2,5 heures, les objectifs augmentent, jusqu’à 90 g/h en course. Au-dessus d’environ 60 g/h, votre intestin a besoin d’un mélange de glucose et de fructose (environ 2:1) pour tout absorber. Au-delà, les produits à un seul sucre n’apportent plus rien.</p>
+                    </details>
+                    <details>
+                        <summary>Combien faut-il boire par heure ?</summary>
+                        <p>Environ 0,4 à 0,8 L/h par temps doux, davantage par temps chaud. La transpiration varie énormément d’une personne à l’autre : prenez ce chiffre comme repère et buvez selon votre soif. Lors des journées longues ou chaudes, prévoyez aussi du sodium, pas seulement de l’eau.</p>
+                    </details>
+                    <details>
+                        <summary>Dois-je manger pendant une sortie d’une heure ?</summary>
+                        <p>Pas grand-chose. En dessous d’une heure, de petites quantités de glucides suffisent si vous avez mangé avant de partir. Emportez un bidon, et un petit quelque chose si l’effort est intense. De 1 à 2,5 heures, le plan prévoit 25 à 60 g/h.</p>
+                    </details>
+                    <details>
+                        <summary>Pourquoi le dénivelé change-t-il le plan ?</summary>
+                        <p>Le dénivelé ajoute de l’effort et du temps. Le calculateur convertit le dénivelé positif en distance supplémentaire équivalente pour estimer le temps réel en mouvement, ce qui augmente le total de glucides et de liquides pour une même distance sur la carte.</p>
+                    </details>
+                    <details>
+                        <summary>Gels ou aliments solides ?</summary>
+                        <p>Les deux fonctionnent. Les gels et les gommes énergétiques sont absorbés le plus vite et conviennent aux efforts intenses ; les aliments solides coûtent moins cher, passent mieux sur les longues sorties régulières et évitent de se lasser du goût. Choisissez votre style ci-dessus et la liste de ce qu’il faut emporter s’adapte.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="tool-cta">
+                <div>
+                    <h2>L’app adapte le ravitaillement à votre itinéraire</h2>
+                    <p>Route Companion calcule ce plan à partir de votre itinéraire importé, avec la distance réelle, le dénivelé réel et la température prévue. L’application vous rappelle de manger au bon moment pendant la navigation et trouve des arrêts d’eau en chemin quand les bidons se vident.</p>
+                </div>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">Télécharger l’app</a>
+            </section>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/fr/">Accueil</a>
+                <span class="dot">·</span>
+                <a href="/fr/tools/">Outils</a>
+                <span class="dot">·</span>
+                <a href="/fr/guides/">Guides</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Presse</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Politique de confidentialité</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Conditions d’utilisation</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Assistance</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Tous droits réservés.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script type="module" src="/tools/assets/fueling.js"></script>
+
+
+</body></html>

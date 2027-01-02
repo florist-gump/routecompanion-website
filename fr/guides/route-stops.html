@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                // The footer types its year, so it would read a year old from January.
+                var line = document.querySelector('.footer-copyright');
+                if (line) line.textContent = line.textContent.replace(/\d{4}/, new Date().getFullYear());
+                // An Android visitor cannot use the App Store, so the header offers Google Play.
+                var cta = /Android/i.test(navigator.userAgent) && document.querySelector('.nav-cta');
+                if (cta) {
+                    cta.href = 'https://play.google.com/store/apps/details?id=app.routecompanion';
+                    cta.textContent = 'Google Play';
+                }
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trouver de l’eau, de quoi manger et des arrêts le long d’un itinéraire vélo | Route Companion</title>
+    <meta name="description" content="Comment prévoir les arrêts pour l’eau, la nourriture, les réparations, les toilettes, le train ou une solution de repli le long d’un itinéraire GPX ou Strava, au lieu de chercher seulement autour de votre position.">
+    <link rel="canonical" href="https://routecompanion.app/fr/guides/route-stops.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/route-stops.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/route-stops.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/route-stops.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/route-stops.html">
+    <meta property="og:title" content="Trouver de l’eau, de quoi manger et des arrêts le long d’un itinéraire vélo">
+    <meta property="og:description" content="Prévoyez l’eau, la nourriture, les stations-service, les toilettes et les réparations dans l’ordre où vous les atteindrez, pas seulement selon ce qui est le plus proche à l’instant.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-06-01","dateModified":"2026-08-03","headline":"Trouver de l’eau, de quoi manger et des arrêts le long d’un itinéraire vélo","description":"Comment prévoir les arrêts pour l’eau, la nourriture, les réparations, les toilettes, le train ou une solution de repli le long d’un itinéraire GPX ou Strava.","author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/fr/guides/route-stops.html"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://routecompanion.app/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://routecompanion.app/guides/"},{"@type":"ListItem","position":3,"name":"Trouver des arrêts sur un itinéraire","item":"https://routecompanion.app/fr/guides/route-stops.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navigation du site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/fr/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/fr/tools/">Outils</a>
+                    <a href="/fr/guides/" aria-current="page">Guides</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Apparence">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Comme le système<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Mode clair<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Mode sombre<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/fr/guides/">Guides</a><span>Trouver des arrêts sur un itinéraire</span></p>
+        <header class="hero">
+            <div>
+                <p class="kicker">Guide des arrêts</p>
+                <h1>Un arrêt derrière vous n’est pas un arrêt</h1>
+                <p class="hero-copy">À vélo, « près de moi » est souvent la mauvaise question. L’arrêt utile se trouve devant vous, sans détour qui gâche l’itinéraire, et assez tôt pour ne pas tomber à court d’eau avant de l’atteindre.</p>
+            </div>
+            <div class="phone-stage">
+                <div class="phone-frame">
+                    <img src="/screenshots/2.png" alt="Carte Route Companion montrant les arrêts d’eau, les cafés et les points de restauration le long d’un itinéraire vélo" width="640" height="1387">
+                </div>
+            </div>
+        </header>
+
+        <main class="guide-grid">
+            <article class="article">
+                <section class="section" id="why">
+                    <h2>Une recherche à proximité part d’un point. À vélo, on suit une ligne.</h2>
+                    <p class="lead">La différence compte quand vous êtes fatigué, à court d’eau ou que vous voulez rester sur l’itinéraire prévu. Le café le plus proche est peut-être derrière vous. Le bon est peut-être 18 km plus loin, juste avant la longue portion exposée.</p>
+                    <p>Le meilleur arrêt n’est pas toujours le plus proche. C’est celui qui règle votre prochain vrai problème avec le plus petit détour :</p>
+                    <ul class="editorial-list">
+                        <li>De l’eau avant la chaleur</li>
+                        <li>De quoi manger avant une longue portion sans rien</li>
+                        <li>Réparer avant les routes isolées</li>
+                        <li>Une gare avant que le temps ne se gâte</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="types">
+                    <h2>Les types d’arrêts qui méritent un détour</h2>
+                    <p>Les bonnes habitudes changent d’une région à l’autre. Dans certaines parties de l’Europe, les fontaines publiques et les robinets de village peuvent être excellents. Dans une grande partie des États-Unis, les stations-service sont souvent l’arrêt le plus sûr pour l’eau, un en-cas et les toilettes.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Besoin</th>
+                                    <th>Bons types d’arrêts</th>
+                                    <th>À vérifier</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Besoin">Eau</td>
+                                    <td data-label="Bons types d’arrêts">Eau potable, robinets publics, cimetières, parcs, cafés, stations-service.</td>
+                                    <td data-label="À vérifier">Fermeture saisonnière, mention « eau potable », accès, présence à l’intérieur d’un bâtiment.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Besoin">Nourriture</td>
+                                    <td data-label="Bons types d’arrêts">Cafés, boulangeries, supermarchés, supérettes, stations-service.</td>
+                                    <td data-label="À vérifier">Horaires d’ouverture, fermeture le dimanche, moyens de paiement, zones rurales sans commerce.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Besoin">Aide mécanique</td>
+                                    <td data-label="Bons types d’arrêts">Magasins de vélo, stations de réparation, pompes, gares</td>
+                                    <td data-label="À vérifier">Horaires d’ouverture, type de pompe, présence réelle des outils.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Besoin">Solution de repli</td>
+                                    <td data-label="Bons types d’arrêts">Gares, arrêts de bus, villes, hôtels, abris</td>
+                                    <td data-label="À vérifier">Conditions pour les vélos, dernier train, abri contre les intempéries, réseau mobile.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section" id="trust">
+                    <h2>Faites assez confiance à la carte pour aller vérifier</h2>
+                    <p>Les données publiques sur les arrêts ne valent que ce que vaut la cartographie locale. OpenStreetMap peut être excellent dans une région et lacunaire dans la suivante. Pour un arrêt essentiel, prenez le résultat comme une piste, pas comme une promesse.</p>
+                    <ul class="editorial-list">
+                        <li>Regardez les vues de rue ou les photos quand il y en a</li>
+                        <li>Vérifiez les horaires d’ouverture des commerces et cafés</li>
+                        <li>Privilégiez les endroits qui offrent plusieurs options avant les longues portions isolées.</li>
+                        <li>Prévoyez une solution de secours si la prochaine source d’eau fiable est trop éloignée.</li>
+                        <li>Si un lieu manque ou est erroné, corrigez OpenStreetMap si vous le pouvez.</li>
+                    </ul>
+                    <p>Pour l’eau, Route Companion se concentre sur les points d’eau potable et les robinets publics, pas sur n’importe quel lac, rivière ou point d’eau générique.</p>
+                </section>
+
+                <section class="section" id="app">
+                    <h2>Comment Route Companion recherche les arrêts le long d’un itinéraire</h2>
+                    <p>Route Companion importe ou trace un itinéraire, cherche dans un couloir autour de celui-ci et classe les lieux trouvés selon l’endroit où vous les atteindrez. Vous choisissez les types d’arrêts et la distance que vous acceptez de faire hors itinéraire.</p>
+                    <p>Eau, cafés, commerces, stations-service, toilettes, magasins de vélo, stations de réparation, abris, campings, pharmacies, distributeurs de billets, parkings, hôpitaux et gares sont évalués selon ce qui compte : devant vous, sur l’itinéraire ou valant le détour.</p>
+                    <p>Les arrêts marqués peuvent ensuite partir vers Garmin ou Wahoo, ou dans un fichier GPX, TCX ou FIT, au lieu de rester des notes dans un coin de votre tête.</p>
+                    <div class="button-row">
+                        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Essayer la recherche d’arrêts</a>
+                        <a class="btn btn-secondary" href="/fr/guides/cycling-weather-clothing.html">Suite : comment s’habiller</a>
+                    </div>
+                </section>
+
+                <section class="section" id="sources">
+                    <h2>Ce que l’application utilise</h2>
+                    <p>La recherche d’arrêts repose sur les données OpenStreetMap. Route Companion cherche dans un couloir autour de votre itinéraire, filtre selon les types d’arrêts choisis, puis classe les résultats selon l’endroit où vous les atteindrez.</p>
+                    <p>Pour l’eau, la recherche se concentre sur les points d’eau potable et les robinets publics, pas sur les lacs, les rivières ou tout ce qui est associé à de l’eau à proximité.</p>
+                    <p class="reference-note">Notes de référence : la couverture dépend des tags OpenStreetMap locaux. Pour l’eau, les tags les plus utiles sont <a href="https://wiki.openstreetmap.org/wiki/Tag:amenity%3Ddrinking_water">amenity=drinking_water</a>, <a href="https://wiki.openstreetmap.org/wiki/Key:drinking_water">drinking_water</a> et <a href="https://wiki.openstreetmap.org/wiki/Tag:man_made%3Dwater_tap">man_made=water_tap</a>.</p>
+                </section>
+            </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Voir aussi</h2>
+                <div class="related-links">
+                    <a href="/guides/long-rides.html">Planifier une longue sortie (en anglais)</a>
+                    <a href="/fr/tools/">Outils</a>
+                    <a href="/fr/guides/cycling-fueling.html">Ravitaillement</a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/fr/">Accueil</a>
+                <span class="dot">·</span>
+                <a href="/fr/tools/">Outils</a>
+                <span class="dot">·</span>
+                <a href="/fr/guides/">Guides</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Presse</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Politique de confidentialité</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Conditions d’utilisation</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Assistance</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Tous droits réservés.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+
+
+</body></html>

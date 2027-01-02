@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                // The footer types its year, so it would read a year old from January.
+                var line = document.querySelector('.footer-copyright');
+                if (line) line.textContent = line.textContent.replace(/\d{4}/, new Date().getFullYear());
+                // An Android visitor cannot use the App Store, so the header offers Google Play.
+                var cta = /Android/i.test(navigator.userAgent) && document.querySelector('.nav-cta');
+                if (cta) {
+                    cta.href = 'https://play.google.com/store/apps/details?id=app.routecompanion';
+                    cta.textContent = 'Google Play';
+                }
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravitaillement et hydratation à vélo : quoi emporter pour les longues sorties | Route Companion</title>
+    <meta name="description" content="Ravitaillement et hydratation à vélo : glucides par heure, bidons, boisson maison, portions sans point d’eau et ce qu’il faut emporter pour les longues sorties.">
+    <link rel="canonical" href="https://routecompanion.app/fr/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/cycling-fueling.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/cycling-fueling.html">
+    <meta property="og:title" content="Ravitaillement et hydratation à vélo : quoi emporter pour les longues sorties">
+    <meta property="og:description" content="Les glucides par heure, les liquides par heure, une boisson maison bon marché et des arrêts d’eau prévus selon l’itinéraire.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/3.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-06-01","dateModified":"2026-08-20","headline":"Ravitaillement et hydratation à vélo : quoi emporter pour les longues sorties","description":"Ravitaillement et hydratation à vélo : glucides par heure, bidons, boisson maison, portions sans point d’eau et ce qu’il faut emporter pour les longues sorties.","author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/fr/guides/cycling-fueling.html"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://routecompanion.app/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://routecompanion.app/guides/"},{"@type":"ListItem","position":3,"name":"Ravitaillement et hydratation à vélo","item":"https://routecompanion.app/fr/guides/cycling-fueling.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navigation du site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/fr/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/fr/tools/">Outils</a>
+                    <a href="/fr/guides/" aria-current="page">Guides</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Apparence">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Comme le système<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Mode clair<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Mode sombre<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/fr/guides/">Guides</a><span>Ravitaillement et hydratation à vélo</span></p>
+        <header class="hero">
+            <div>
+                <p class="kicker">Guide du ravitaillement</p>
+                <h1>Emportez ce qu’il faut pour la sortie que vous allez vraiment faire.</h1>
+                <p class="hero-copy">Une fringale commence rarement au moment où vous vous sentez vide. Elle commence plus tôt, quand vous avez prévu de quoi couvrir la distance en oubliant la chaleur, la montée, le vent de face ou les 40 km entre deux commerces ouverts.</p>
+            </div>
+            <div class="phone-stage">
+                <div class="phone-frame">
+                    <img src="/screenshots/3.png" alt="Plan de ravitaillement dans Route Companion" width="640" height="1387">
+                </div>
+            </div>
+        </header>
+
+        <main class="guide-grid">
+            <article class="article">
+                <a class="guide-row tool-next" href="/fr/tools/fueling.html">
+                    <strong>Vous voulez le plan de votre prochaine sortie ?</strong>
+                    <span>Utiliser le calculateur de ravitaillement gratuit</span>
+                </a>
+                <section class="section" id="ranges">
+                    <h2>Raisonnez en fourchettes, pas en chiffres magiques</h2>
+                    <p class="lead">Le ravitaillement dépend de l’effort, de la durée, de la chaleur, de votre tolérance digestive et de ce que vous avez mangé avant de partir. Le but n’est pas de tomber sur le chiffre parfait. C’est d’éviter d’en emporter trop peu, puis de devoir tenir avec un bidon et une barre rassie sur une sortie qui en demandait plus.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sortie</th>
+                                    <th>Glucides</th>
+                                    <th>Liquides</th>
+                                    <th>À surveiller</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Sortie">Moins de 60 min</td>
+                                    <td data-label="Glucides">Souvent facultatif si vous avez mangé normalement</td>
+                                    <td data-label="Liquides">De l’eau selon vos besoins</td>
+                                    <td data-label="À surveiller">Emportez un petit quelque chose si la sortie risque de durer deux heures.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sortie">1 à 2,5 heures</td>
+                                    <td data-label="Glucides">Environ 25 à 60 g/heure : moins en sortie facile, davantage à mesure que l’effort monte.</td>
+                                    <td data-label="Liquides">Environ 0,4 à 0,8 L/heure par temps doux, davantage par temps chaud.</td>
+                                    <td data-label="À surveiller">Un bidon de boisson glucidique et un en-cas suffisent souvent.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sortie">Plus de 2,5 heures</td>
+                                    <td data-label="Glucides">Environ 30 à 90 g/heure, selon l’intensité. Au-delà de 60 g, prenez un mélange de glucose et de fructose (environ 2:1) et habituez-y votre intestin à l’entraînement.</td>
+                                    <td data-label="Liquides">Prévoyez plus de bidons par temps chaud ou humide</td>
+                                    <td data-label="À surveiller">Prévoyez les arrêts d’eau avant d’en avoir besoin</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Sortie">Course ou sortie très intense</td>
+                                    <td data-label="Glucides">Jusqu’à 60 g/heure pour les sorties jusqu’à 2,5 heures, jusqu’à 90 g au-delà. Testez-le d’abord à l’entraînement.</td>
+                                    <td data-label="Liquides">Rapprochez autant que possible ce que vous buvez de ce que vous perdez en transpirant.</td>
+                                    <td data-label="À surveiller">Ne testez pas une nouvelle boisson ou une nouvelle série de gels le jour de l’épreuve.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Deux remarques sur les liquides. Par vraie chaleur, un effort intense peut dépasser 1 L/heure : ne prenez donc aucun chiffre pour un plafond absolu. Mais ne vous forcez pas à boire non plus : buvez selon votre soif et cherchez à remplacer ce que vous perdez, car trop boire d’eau pure comporte aussi un risque. Et dès qu’une sortie devient chaude ou longue, le sel compte autant que l’eau. Ajoutez une pincée de sodium ou une pastille d’électrolytes pour ne pas boire que de l’eau.</p>
+                    <p>Le plan doit résister à la réalité du parcours :</p>
+                    <ul class="editorial-list">
+                        <li>Choisissez un objectif de glucides que votre estomac supporte.</li>
+                        <li>Déterminez combien de bidons vous pouvez emporter</li>
+                        <li>Cherchez le premier endroit où le plan ne tient plus. C’est là qu’il faut prévoir l’arrêt.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="cheap-mix">
+                    <h2>Une boisson maison bon marché n’a rien d’un second choix</h2>
+                    <p>Vous n’avez pas besoin de gels coûteux à chaque sortie ordinaire. Les produits de nutrition sportive sont pratiques, surtout en course, mais du sucre et du sel couvrent très bien une grande partie des jours d’entraînement.</p>
+                    <div class="recipe-panel">
+                        <h3>Une boisson maison toute simple</h3>
+                        <p>Pour un bidon de 500 ml, essayez 30 g de sucre de table, une petite pincée à 1/8 de cuillère à café de sel de table, de l’eau et du citron ou du sirop pour le goût. Pour 750 ml, comptez environ 45 g de sucre et une pincée de sel un peu plus grosse. Secouez bien, goûtez, et diluez davantage si votre estomac proteste.</p>
+                    </div>
+                    <p>Le sucre de table est du saccharose, qui se décompose en glucose et en fructose. Ce mélange compte au-dessus d’environ 60 g/heure. Seul, le glucose sature la voie d’absorption de l’intestin vers 60 g/heure ; pour atteindre 80-90 g/heure, il faut donc un second sucre (le fructose, en général environ 2:1 glucose/fructose), sinon le surplus reste dans l’estomac. Si vous visez beaucoup de glucides, entraînez votre intestin progressivement et ne partez pas du principe que le bidon le plus concentré est le meilleur.</p>
+                    <ul class="editorial-list">
+                        <li>Pour les sorties faciles, une boisson moins concentrée et de vrais aliments passent souvent mieux que du sirop.</li>
+                        <li>Pour les sorties intenses ou longues, mettez une partie des glucides dans les bidons et l’autre dans les aliments.</li>
+                        <li>Pour les sorties par forte chaleur, repérez les points d’eau avant les portions exposées.</li>
+                        <li>Sur les itinéraires isolés, emportez des calories de secours qui se mangent sans eau.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="pack">
+                    <h2>Emportez assez, sans remplir toutes vos poches</h2>
+                    <p>Mélangez apports rapides et aliments ordinaires. Les gels sont compacts et prévisibles. Les bananes, gâteaux de riz, barres, biscuits, sandwichs et bonbons passent souvent mieux au fil des longues sorties régulières.</p>
+                    <p>Gardez les apports rapides pour les moments où mâcher est pénible : les montées, les sorties en groupe à bloc ou la dernière heure de fatigue. Mangez solide quand l’allure est assez régulière pour manger correctement. Puis ajoutez un aliment que vous ne comptez pas manger. Il servira pour le magasin fermé, l’erreur de parcours, le vent de face plus long que prévu ou l’ami qui n’a pas emporté assez.</p>
+                </section>
+
+                <section class="section" id="water">
+                    <h2>Prévoir le ravitaillement, c’est aussi prévoir les arrêts</h2>
+                    <p>La plupart des plans de ravitaillement n’échouent pas dans le tableur. Ils échouent sur la logistique : le magasin est fermé, la fontaine est derrière vous, le prochain village est plus loin qu’il n’y paraît, ou la portion chaude commence avant le point d’eau.</p>
+                    <ul class="editorial-list">
+                        <li>Prévoyez les arrêts d’eau avant les longues montées et les portions exposées à la chaleur.</li>
+                        <li>Repérez les longues portions sans village sur l’itinéraire</li>
+                        <li>Emportez davantage d’aliments secs quand le ravitaillement est incertain.</li>
+                        <li>Selon le pays, comptez sur les stations-service, les cafés, les supermarchés, les robinets publics, les cimetières et les gares.</li>
+                    </ul>
+                    <p>C’est là que la préparation selon l’itinéraire compte. « Près de moi » peut trouver un arrêt déjà derrière vous. À vélo, l’arrêt qui compte est le prochain que vous atteindrez vraiment.</p>
+                </section>
+
+                <section class="section" id="app">
+                    <h2>Comment Route Companion détermine ce qu’il faut emporter</h2>
+                    <p>« Ravitaillement pour votre sortie » tient compte de la distance et du dénivelé de l’itinéraire, de la durée estimée, du type d’activité, de l’effort, de la température moyenne, de l’humidité, du vent, de la taille de vos bidons, du réglage de la boisson glucidique et des aliments que vous avez choisis.</p>
+                    <p>Le calcul part de fourchettes de glucides selon l’effort, ajuste les liquides à la température et aux conditions, puis traduit le résultat en bidons et en liste de ce qu’il faut emporter. Si la sortie demande plus de bidons que vous ne pouvez en porter, la question suivante s’impose : où refaire le plein ?</p>
+                    <p>L’important n’est pas le chiffre exact. C’est de voir assez tôt que la sortie demande deux bidons et un remplissage, pas un bidon et de l’optimisme.</p>
+                    <div class="button-row">
+                        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Essayer le plan de ravitaillement</a>
+                        <a class="btn btn-secondary" href="/fr/guides/route-stops.html">Suite : trouver des arrêts le long d’un itinéraire</a>
+                    </div>
+                </section>
+
+                <section class="section" id="sources">
+                    <h2>Limites et sources</h2>
+                    <p>Le plan sert à se préparer, pas à faire de la nutrition de précision. La tolérance digestive, le taux de transpiration, les besoins médicaux et ce que vous avez mangé avant la sortie restent propres à chacun.</p>
+                    <p class="reference-note">Notes de référence : les fourchettes de glucides et de liquides suivent les recommandations courantes pour les sports d’endurance, tirées de la <a href="https://pubmed.ncbi.nlm.nih.gov/26920240/">prise de position de l’ACSM / Academy of Nutrition and Dietetics / Dietitians of Canada</a> et de la <a href="https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0189-4">prise de position de l’ISSN sur le timing des nutriments</a>, simplifiées en fourchettes faciles à utiliser pour préparer une sortie.</p>
+                </section>
+            </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Voir aussi</h2>
+                <div class="related-links">
+                    <a href="/guides/long-rides.html">Planifier une longue sortie (en anglais)</a>
+                    <a href="/fr/tools/fueling.html">Calculateur de ravitaillement</a>
+                    <a href="/fr/guides/cycling-weather-clothing.html">Tenue selon la météo</a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/fr/">Accueil</a>
+                <span class="dot">·</span>
+                <a href="/fr/tools/">Outils</a>
+                <span class="dot">·</span>
+                <a href="/fr/guides/">Guides</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Presse</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Politique de confidentialité</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Conditions d’utilisation</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Assistance</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Tous droits réservés.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+
+
+</body></html>

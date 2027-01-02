@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                // The footer types its year, so it would read a year old from January.
+                var line = document.querySelector('.footer-copyright');
+                if (line) line.textContent = line.textContent.replace(/\d{4}/, new Date().getFullYear());
+                // An Android visitor cannot use the App Store, so the header offers Google Play.
+                var cta = /Android/i.test(navigator.userAgent) && document.querySelector('.nav-cta');
+                if (cta) {
+                    cta.href = 'https://play.google.com/store/apps/details?id=app.routecompanion';
+                    cta.textContent = 'Google Play';
+                }
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Météo d’itinéraire GPX : les prévisions tout le long du parcours, pas seulement au départ | Route Companion</title>
+    <meta name="description" content="Déposez un fichier GPX et voyez la météo là où vous serez vraiment : température, pluie et vent de face ou arrière le long de l’itinéraire à votre vitesse, ainsi que la tenue conseillée. Gratuit, et votre fichier GPX reste sur votre appareil.">
+    <link rel="canonical" href="https://routecompanion.app/fr/tools/route-weather.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/tools/route-weather.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/tools/route-weather.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/tools/route-weather.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/tools/route-weather.html">
+    <meta property="og:title" content="Météo d’itinéraire GPX : les prévisions tout le long du parcours, pas seulement au départ">
+    <meta property="og:description" content="Température, pluie et vent de face le long de votre itinéraire GPX à votre vitesse, ainsi que la tenue conseillée. Gratuit, et votre fichier GPX reste sur votre appareil.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/2.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <link rel="stylesheet" href="/tools/assets/route-weather.css">
+    <link rel="stylesheet" href="/tools/tools.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Météo d’itinéraire GPX Route Companion","url":"https://routecompanion.app/fr/tools/route-weather.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi vérifier la météo le long du parcours plutôt qu’au départ ?","acceptedAnswer":{"@type":"Answer","text":"Sur une longue sortie, vous pouvez vous trouver à des heures et à de nombreux kilomètres du point de départ. Les prévisions d’une seule ville ne montrent ni l’averse au col à 14 h, ni la baisse de température sur le plateau, ni si le vent de la portion exposée sera de face ou arrière dans votre sens de marche."}},{"@type":"Question","name":"Mon fichier GPX est-il envoyé quelque part ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le fichier est entièrement analysé dans votre navigateur. Seules quelques coordonnées prélevées le long de l’itinéraire sont envoyées à l’API météo pour récupérer les prévisions. Pour la tenue conseillée, les valeurs météo combinées de l’itinéraire sont envoyées à notre serveur. L’itinéraire lui-même ne quitte jamais votre appareil."}},{"@type":"Question","name":"Comment le vent de face ou arrière est-il déterminé ?","acceptedAnswer":{"@type":"Answer","text":"L’outil calcule votre direction de déplacement à chaque point relevé et la compare à la direction du vent prévue à votre heure de passage. Le vent ne compte comme vent de face ou vent arrière que si sa composante dans votre direction est assez forte pour se sentir. Un vent trop faible dans votre direction comme en travers est indiqué par « Peu d’effet »."}},{"@type":"Question","name":"Jusqu’à combien de jours à l’avance puis-je vérifier ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu’à 16 jours, même si, comme pour toute prévision, la précision utile baisse au-delà d’une semaine environ. Pour une sortie prévue dans plus de quelques jours, prenez le résultat comme une tendance et revérifiez la veille au soir."}},{"@type":"Question","name":"D’où vient la tenue conseillée ?","acceptedAnswer":{"@type":"Answer","text":"Comme l’application Route Companion, cet outil tient compte de la température ressentie, du refroidissement lié à votre vitesse, du risque de pluie, de la lumière du jour et de l’indice UV. La tenue conseillée correspond au passage le plus froid de votre itinéraire, pas à la moyenne."}}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://routecompanion.app/fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://routecompanion.app/fr/tools/"},{"@type":"ListItem","position":3,"name":"Outil météo d’itinéraire","item":"https://routecompanion.app/fr/tools/route-weather.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navigation du site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/fr/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/fr/tools/" aria-current="page">Outils</a>
+                    <a href="/fr/guides/">Guides</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Apparence">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Comme le système<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Mode clair<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Mode sombre<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/fr/tools/">Outils</a><span>Outil météo d’itinéraire</span></p>
+        <header class="tool-hero">
+            <div>
+                <h1>Météo de l’itinéraire depuis un GPX</h1>
+                <p class="hero-copy">Déposez un GPX et voyez les prévisions là où vous serez vraiment : température, pluie, vent dans le dos ou de face, point par point à votre vitesse. Avec une tenue conseillée pour la partie la plus froide de la sortie.</p>
+            </div>
+            <div class="tool-mascot" id="tool-mascot" aria-hidden="true"></div>
+        </header>
+
+        <main>
+            <div class="tool-app">
+                <div id="tool-root">
+                    <div class="tool-loading">Chargement de l’outil…</div>
+                </div>
+                <noscript><p class="tool-error">Cet outil a besoin de JavaScript. Votre GPX n’est jamais envoyé en ligne.</p></noscript>
+            </div>
+
+            <section class="section" id="how">
+                <h2>Pourquoi vérifier la météo le long du parcours ?</h2>
+                <p class="lead">Sur une longue sortie, vous pouvez vous trouver à des heures de l’endroit consulté par votre application météo, à l’autre bout de la région.</p>
+                <p>Cet outil prélève des points le long de votre itinéraire, calcule quand vous atteindrez chacun à votre vitesse moyenne et récupère les prévisions pour ce lieu à cette heure. Le vent est comparé à votre direction de déplacement en chaque point : vous savez ainsi si la portion exposée sera une lutte ou un coup de pouce, et si la boucle se roule mieux dans le sens des aiguilles d’une montre.</p>
+                <p>La tenue conseillée vient du même calcul que dans l’application Route Companion. Elle tient compte du refroidissement dû à votre vitesse (une météo douce peut sembler froide à 30 km/h) et vous habille pour la partie la plus froide de la sortie, pas pour la moyenne.</p>
+            </section>
+
+            <section class="section" id="faq">
+                <h2>Questions fréquentes</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Mon fichier GPX est-il envoyé quelque part ?</summary>
+                        <p>Non. Le fichier est entièrement analysé dans votre navigateur. Seules quelques coordonnées prélevées sur le parcours sont envoyées à l’API météo pour récupérer les prévisions. Pour la tenue conseillée, les valeurs météo combinées de l’itinéraire sont envoyées à notre serveur. L’itinéraire lui-même ne quitte jamais votre appareil.</p>
+                    </details>
+                    <details>
+                        <summary>Comment le vent de face ou arrière est-il déterminé ?</summary>
+                        <p>L’outil calcule votre direction de déplacement à chaque point relevé et la compare à la direction du vent prévue à votre heure de passage. Le vent ne compte comme vent de face ou vent arrière que si sa composante dans votre direction est assez forte pour se sentir. Un vent trop faible dans votre direction comme en travers est indiqué par « Peu d’effet ».</p>
+                    </details>
+                    <details>
+                        <summary>Jusqu’à combien de jours à l’avance puis-je vérifier ?</summary>
+                        <p>Jusqu’à 16 jours, même si la précision utile baisse au-delà d’une semaine environ. Pour une sortie plus lointaine, prenez le résultat comme une tendance et revérifiez la veille au soir.</p>
+                    </details>
+                    <details>
+                        <summary>Quels formats de fichier fonctionnent ?</summary>
+                        <p>Le GPX pour l’outil web. L’application importe aussi le TCX et le FIT, et récupère les itinéraires directement depuis Strava et Ride with GPS.</p>
+                    </details>
+                    <details>
+                        <summary>Comment s’habiller à 10°C ? Et à 5°C ?</summary>
+                        <p>Chargez votre itinéraire et l’outil répond pour vos conditions exactes. En règle générale : à 10°C, la plupart des cyclistes portent des manches longues, des jambières et des gants légers ; à 5°C, ajoutez une couche thermique, des gants d’hiver et des couvre-chaussures. Le vent et la pluie déplacent ces seuils ; le <a href="/fr/guides/cycling-weather-clothing.html">guide de la tenue</a> explique comment.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="tool-cta">
+                <div>
+                    <h2>Dans l’application, c’est inclus dans chaque itinéraire</h2>
+                    <p>Route Companion fait cette vérification pour chaque itinéraire importé, avec le ravitaillement et les arrêts en chemin, et l’exporte vers votre Garmin ou Wahoo, arrêts compris.</p>
+                </div>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=website&amp;mt=8">Télécharger l’app</a>
+            </section>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/fr/">Accueil</a>
+                <span class="dot">·</span>
+                <a href="/fr/tools/">Outils</a>
+                <span class="dot">·</span>
+                <a href="/fr/guides/">Guides</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Presse</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Politique de confidentialité</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Conditions d’utilisation</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Assistance</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Tous droits réservés.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+    <script type="module" src="/tools/assets/route-weather.js"></script>
+
+
+</body></html>

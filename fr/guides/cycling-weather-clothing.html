@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="UTF-8">
+    <!-- theme:start -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            function stored() {
+                try { return localStorage.getItem('rc-theme'); } catch (e) { return null; }
+            }
+            var saved = stored();
+            if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+            var LABEL = { system: 'Theme: following your system setting', light: 'Theme: light', dark: 'Theme: dark' };
+            function systemDark() {
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            function mode() {
+                var t = root.getAttribute('data-theme');
+                return t === 'light' || t === 'dark' ? t : 'system';
+            }
+            // The trigger shows what you are LOOKING AT, not where it came from;
+            // the menu is what says which of the three is active.
+            function resolved() {
+                var m = mode();
+                return m === 'system' ? (systemDark() ? 'dark' : 'light') : m;
+            }
+            function sync() {
+                var m = mode();
+                var triggers = document.querySelectorAll('[data-theme-toggle]');
+                for (var i = 0; i < triggers.length; i++) {
+                    triggers[i].setAttribute('data-appearance', resolved());
+                    triggers[i].setAttribute('title', LABEL[m]);
+                }
+                var options = document.querySelectorAll('[data-theme-choice]');
+                for (var j = 0; j < options.length; j++) {
+                    options[j].setAttribute('aria-checked', String(options[j].dataset.themeChoice === m));
+                }
+            }
+            function choose(next) {
+                if (next === 'system') {
+                    root.removeAttribute('data-theme');
+                    try { localStorage.removeItem('rc-theme'); } catch (err) {}
+                } else {
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('rc-theme', next); } catch (err) {}
+                }
+                sync();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                sync();
+                // The footer types its year, so it would read a year old from January.
+                var line = document.querySelector('.footer-copyright');
+                if (line) line.textContent = line.textContent.replace(/\d{4}/, new Date().getFullYear());
+                // An Android visitor cannot use the App Store, so the header offers Google Play.
+                var cta = /Android/i.test(navigator.userAgent) && document.querySelector('.nav-cta');
+                if (cta) {
+                    cta.href = 'https://play.google.com/store/apps/details?id=app.routecompanion';
+                    cta.textContent = 'Google Play';
+                }
+                function setOpen(sw, open) {
+                    sw.querySelector('[data-theme-toggle]').setAttribute('aria-expanded', String(open));
+                    sw.querySelector('.theme-menu').dataset.open = String(open);
+                }
+                document.addEventListener('click', function (e) {
+                    var option = e.target.closest && e.target.closest('[data-theme-choice]');
+                    if (option) {
+                        choose(option.dataset.themeChoice);
+                        setOpen(option.closest('.theme-switcher'), false);
+                        option.closest('.theme-switcher').querySelector('[data-theme-toggle]').focus();
+                        return;
+                    }
+                    var trigger = e.target.closest && e.target.closest('[data-theme-toggle]');
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) {
+                        var isMine = !!trigger && all[i].contains(trigger);
+                        var open = isMine && trigger.getAttribute('aria-expanded') !== 'true';
+                        setOpen(all[i], open);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Escape') return;
+                    var all = document.querySelectorAll('.theme-switcher');
+                    for (var i = 0; i < all.length; i++) setOpen(all[i], false);
+                });
+            });
+            // Nothing stored means follow the OS, including when the OS changes.
+            matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+        })();
+    </script>
+    <!-- theme:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment s’habiller à vélo : météo de l’itinéraire, couches et choix de la tenue | Route Companion</title>
+    <meta name="description" content="Comment s’habiller à vélo quand la température, la pluie, le vent, les descentes et l’heure de passage comptent tous plus qu’un seul chiffre de prévision.">
+    <link rel="canonical" href="https://routecompanion.app/fr/guides/cycling-weather-clothing.html">
+    <link rel="alternate" hreflang="en" href="https://routecompanion.app/guides/cycling-weather-clothing.html">
+    <link rel="alternate" hreflang="de" href="https://routecompanion.app/de/guides/cycling-weather-clothing.html">
+    <link rel="alternate" hreflang="fr" href="https://routecompanion.app/fr/guides/cycling-weather-clothing.html">
+    <link rel="alternate" hreflang="x-default" href="https://routecompanion.app/guides/cycling-weather-clothing.html">
+    <meta property="og:title" content="Comment s’habiller à vélo : météo de l’itinéraire, couches et choix de la tenue">
+    <meta property="og:description" content="Habillez-vous pour la partie la plus froide qui compte vraiment, et vérifiez la météo le long du parcours plutôt qu’en un seul point.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://routecompanion.app/screenshots/route-weather-rain-outfit.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+    <meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/guides/styles.css">
+    <link rel="stylesheet" href="/assets/language.css">
+    <script src="/assets/language.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","datePublished":"2026-06-01","dateModified":"2026-08-19","headline":"Comment s’habiller à vélo : météo de l’itinéraire, couches et choix de la tenue","description":"Comment s’habiller à vélo quand la température, la pluie, le vent, les descentes et l’heure de passage comptent tous plus qu’un seul chiffre de prévision.","image":["https://routecompanion.app/screenshots/route-weather-rain-outfit.png","https://routecompanion.app/screenshots/route-weather-wind-map.png"],"author":{"@type":"Organization","name":"Route Companion"},"publisher":{"@type":"Organization","name":"Route Companion","logo":{"@type":"ImageObject","url":"https://routecompanion.app/assets/icon.png"}},"mainEntityOfPage":"https://routecompanion.app/fr/guides/cycling-weather-clothing.html"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://routecompanion.app/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://routecompanion.app/guides/"},{"@type":"ListItem","position":3,"name":"Comment s’habiller à vélo","item":"https://routecompanion.app/fr/guides/cycling-weather-clothing.html"}]}
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <!-- nav:start -->
+        <nav class="site-nav" aria-label="Navigation du site">
+            <div class="site-nav-inner">
+                <a class="brand-link" href="/fr/">
+                    <img src="/assets/icon.png" alt="" width="30" height="30">
+                    <span>Route Companion</span>
+                </a>
+                <div class="nav-links">
+                    <a href="/fr/tools/">Outils</a>
+                    <a href="/fr/guides/" aria-current="page">Guides</a>
+                    <span class="theme-switcher">
+                        <button type="button" class="theme-toggle" data-theme-toggle="" aria-expanded="false" aria-haspopup="menu" aria-controls="website-theme-menu" aria-label="Apparence">
+                            <svg class="theme-toggle-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                            <svg class="theme-toggle-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        </button>
+                        <span class="theme-menu" id="website-theme-menu" role="menu" data-open="false">
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="system" aria-checked="true">Comme le système<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="false">Mode clair<span class="theme-check" aria-hidden="true"></span></button>
+                            <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">Mode sombre<span class="theme-check" aria-hidden="true"></span></button>
+                        </span>
+                    </span>
+                    <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">App Store</a>
+                </div>
+            </div>
+        </nav>
+        <!-- nav:end -->
+
+        <p class="breadcrumb"><a href="/fr/guides/">Guides</a><span>Comment s’habiller à vélo</span></p>
+        <header class="hero">
+            <div>
+                <p class="kicker">Guide météo vélo</p>
+                <h1>Habillez-vous pour la partie de la sortie qui pique</h1>
+                <p class="hero-copy">Les prévisions annoncent 9°C. Elles ne disent pas où le vent se lève, quand la pluie arrive, si l’itinéraire se termine après le coucher du soleil, ni à quel point la longue descente sera froide. Le bon choix de tenue vient souvent de ces détails, pas de la température affichée.</p>
+            </div>
+            <div class="phone-stage">
+                <div class="phone-frame">
+                    <img src="/screenshots/1.png" alt="Météo de l’itinéraire et tenue conseillée dans Route Companion" width="640" height="1387">
+                </div>
+            </div>
+        </header>
+
+        <main class="guide-grid">
+            <article class="article">
+                <a class="guide-row tool-next" href="/fr/tools/route-weather.html">
+                    <strong>Vous avez déjà un itinéraire ?</strong>
+                    <span>Regardez la météo le long du parcours et la tenue conseillée</span>
+                </a>
+                <section class="section" id="rules">
+                    <h2>Commencez par le moment où il fera froid</h2>
+                    <p class="lead">Une tenue de vélo doit convenir quand vous roulez, pas quand vous êtes dans l’entrée à vous demander si vous avez froid. Trop s’habiller pour les cinq premières minutes, c’est souvent passer les deux heures suivantes trempé de sueur.</p>
+                    <p>Avant de partir, vérifiez :</p>
+                    <ul class="editorial-list">
+                        <li>À quel endroit aurez-vous le plus froid ?</li>
+                        <li>À quel moment la pluie est-elle vraiment probable ?</li>
+                        <li>Quelle est la couche la plus légère qui règle le mauvais passage sans gâcher le reste ?</li>
+                    </ul>
+                    <ul class="editorial-list">
+                        <li>Partez en ayant légèrement frais, puis jugez la tenue après dix minutes de vélo.</li>
+                        <li>Méfiez-vous davantage des descentes, de l’ombre, des routes exposées et du vent de face que de la température au départ.</li>
+                        <li>Choisissez des pièces que l’on peut ouvrir ou mettre en poche : gilet, manchettes, gants légers, tour de cou, veste compacte.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="cheat-sheet">
+                    <h2>Aide-mémoire de la tenue vélo</h2>
+                    <p>Partez du tableau, puis ajustez selon l’effort et votre propre thermostat. Les intervalles intenses donnent chaud. Les trajets tranquilles, les longues descentes, la fatigue et la pluie ont l’effet inverse.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ressenti</th>
+                                    <th>Tenue type</th>
+                                    <th>À emporter ou à vérifier</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Ressenti">28°C+<span class="temp-alt">82°F+</span></td>
+                                    <td data-label="Tenue type">Maillot léger, cuissard court, chaussettes respirantes, lunettes de soleil.</td>
+                                    <td data-label="À emporter ou à vérifier">Plus à boire, crème solaire, arrêts d’eau, horaire de passage sur les routes exposées.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Ressenti">20-28°C<span class="temp-alt">68-82°F</span></td>
+                                    <td data-label="Tenue type">Maillot manches courtes, cuissard court. Une tenue simple suffit en général.</td>
+                                    <td data-label="À emporter ou à vérifier">Gilet ou veste légère si le parcours comporte une longue descente ou se termine en soirée.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Ressenti">15-20°C<span class="temp-alt">59-68°F</span></td>
+                                    <td data-label="Tenue type">Maillot manches courtes avec manchettes, cuissard court, gilet facultatif.</td>
+                                    <td data-label="À emporter ou à vérifier">Gants légers s’il y a du vent, gilet pour les descentes, verres clairs au crépuscule.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Ressenti">10-15°C<span class="temp-alt">50-59°F</span></td>
+                                    <td data-label="Tenue type">Maillot manches longues, ou manches courtes avec manchettes, jambières ou collant long, gilet.</td>
+                                    <td data-label="À emporter ou à vérifier">Gants, tour de cou, coupe-vent si le parcours est exposé. Veste de pluie si des averses sont probables.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Ressenti">5-10°C<span class="temp-alt">41-50°F</span></td>
+                                    <td data-label="Tenue type">Sous-couche, maillot manches longues ou thermique, collant long, gants.</td>
+                                    <td data-label="À emporter ou à vérifier">Coupe-vent, tour de cou ou bandeau, couvre-chaussures s’il fait humide, éclairage si la visibilité est faible.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Ressenti">0-5°C<span class="temp-alt">32-41°F</span></td>
+                                    <td data-label="Tenue type">Couche thermique, veste coupe-vent, gants d’hiver, collant long.</td>
+                                    <td data-label="À emporter ou à vérifier">Tête et cou au chaud, couvre-chaussures, éclairage, état de la route.</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Ressenti">En dessous de 0°C<span class="temp-alt">En dessous de 32°F</span></td>
+                                    <td data-label="Tenue type">Équipement thermique, couches coupe-vent, gants d’hiver, tête, cou et pieds au chaud.</td>
+                                    <td data-label="À emporter ou à vérifier">Lumière du jour, état de la route, gants chauds, pieds au chaud, arrêts fiables.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section" id="layers">
+                    <h2>Les couches servent surtout à gérer la transpiration</h2>
+                    <p>Une sous-couche n’est pas un isolant miracle. Son premier rôle est d’évacuer la transpiration de votre peau. C’est le maillot ou la couche thermique qui apporte l’essentiel de la chaleur. La couche extérieure, elle, détermine ce qui passe de vent et de pluie.</p>
+                    <p>À vélo, un gilet mérite sa place dans la poche : il protège la poitrine dans les descentes tout en laissant les bras respirer. Cette souplesse compte : vous pouvez l’ouvrir ou le ranger dans une poche quand il fait plus chaud.</p>
+                    <p>Les petites pièces comptent. Des gants, des couvre-chaussures, un bandeau et un tour de cou font souvent plus pour le confort qu’une couche de plus sur le torse.</p>
+                </section>
+
+                <section class="section" id="rain-wind">
+                    <h2>La pluie et le vent changent la donne</h2>
+                    <p>Une même température peut donner une sensation totalement différente avec la vitesse, le vent de face ou des vêtements mouillés. Le vent emporte la chaleur. La pluie rend les vêtements plus froids et plus lourds. À eux deux, ils expliquent qu’une météo douce puisse donner une sortie pénible, surtout une fois les mains ou les pieds mouillés.</p>
+                    <ul class="editorial-list">
+                        <li>Si la pluie arrive plus tard, emportez la veste au lieu de la porter dès le départ.</li>
+                        <li>Si la pluie est forte et froide, ajoutez une vraie veste de pluie.</li>
+                        <li>Si la pluie est chaude et brève, un équipement respirant peut suffire.</li>
+                        <li>Si le vent est fort mais la pluie peu probable, un coupe-vent ou un gilet vaut souvent mieux qu’une veste de pluie.</li>
+                        <li>Si l’itinéraire se termine de nuit ou si du brouillard est possible, l’éclairage est un équipement de sécurité à prévoir avec la tenue.</li>
+                    </ul>
+                </section>
+
+                <section class="section" id="weather-examples">
+                    <h2>La météo de l’itinéraire en pratique</h2>
+                    <p>La vue utile dépend de la situation. Par une soirée humide, le moment de la pluie et la tenue comptent. Pour une sortie chaude et sèche, la carte du vent montre où l’effort et l’exposition changent.</p>
+                    <div class="weather-scenario-grid">
+                        <figure class="weather-scenario">
+                            <picture>
+                                <source srcset="/screenshots/route-weather-rain-outfit.webp" type="image/webp">
+                                <img src="/screenshots/route-weather-rain-outfit.png" alt="Route Companion affichant l’heure de la pluie, les précipitations horaires et une veste de pluie conseillée le long d’un itinéraire vélo" width="640" height="1387" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption>Heure de la pluie et tenue : comparez les précipitations heure par heure à votre position prévue sur l’itinéraire avant de décider d’emporter une veste de pluie et un éclairage.</figcaption>
+                        </figure>
+                        <figure class="weather-scenario">
+                            <picture>
+                                <source srcset="/screenshots/route-weather-wind-map.webp" type="image/webp">
+                                <img src="/screenshots/route-weather-wind-map.png" alt="Route Companion affichant les portions de vent de face, de travers et arrière le long d’un itinéraire vélo" width="640" height="1387" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption>Direction du vent sur l’itinéraire : les portions de vent de face, de travers et arrière rendent une simple prévision de température bien plus utile.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="section" id="commute">
+                    <div class="commute-layout">
+                        <div class="commute-copy">
+                            <h2>Avant le trajet du matin</h2>
+                            <p>Pour les trajets domicile-travail, la bonne question n’est pas « quel temps fait-il aujourd’hui ? », mais plutôt « quel temps fera-t-il à l’aller, quel temps fera-t-il au retour, et qu’est-ce qui change entre les deux ? »</p>
+                            <ul class="editorial-list">
+                                <li>Vérifiez séparément le créneau de l’aller et celui du retour.</li>
+                                <li>Regardez à quelle heure il pleuvra, pas seulement la probabilité de pluie.</li>
+                                <li>Emportez la couche la moins encombrante qui règle la pire situation probable.</li>
+                                <li>Prévoyez l’éclairage dès que du brouillard, un soleil bas ou un retour tardif est possible.</li>
+                            </ul>
+                            <p>Sur iPhone, le widget est fait pour le coup d’œil juste avant de partir : météo actuelle, vent, risque de pluie, qualité de l’air et tenue conseillée, avant que vous ne soyez debout à côté du vélo à hésiter sur les gants.</p>
+                        </div>
+                        <div class="phone-stage commute-phone">
+                            <div class="phone-frame wide">
+                                <img src="/screenshots/widget-weather.png" alt="Widget Route Companion sur iPhone avec météo et tenue conseillée" width="946" height="2048">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="app">
+                    <h2>Comment Route Companion choisit la tenue</h2>
+                    <p>Route Companion consulte la météo en plusieurs points de l’itinéraire et sur le créneau prévu pour la sortie, au lieu d’un seul point de prévision. L’application prend en compte la température ressentie, le vent, la probabilité et la quantité de pluie, l’indice UV, la lumière du jour, le brouillard, le type d’activité et votre propre tolérance au chaud ou au froid.</p>
+                    <p>Le vent compte un peu plus que dans le ressenti. Le ressenti des prévisions tient déjà compte du vent sur une personne immobile, mais un cycliste lancé affronte bien plus d’air : un vent fort décale donc la tenue conseillée vers un peu plus froid que le chiffre brut.</p>
+                    <p>Le résultat reste volontairement simple : short ou collant long, longueur des manches, sous-couche, gilet, coupe-vent, veste de pluie, gants, tour de cou, couvre-chaussures, crème solaire et éclairage quand c’est utile. Vous pouvez aussi retirer les pièces que vous n’avez pas, pour que la suggestion corresponde à votre garde-robe.</p>
+                    <p>Le but n’est pas de faire savant. C’est de repérer la partie du parcours que le widget météo classique ne montre pas.</p>
+                    <div class="button-row">
+                        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6758202473?pt=117888767&amp;ct=guides&amp;mt=8">Télécharger Route Companion</a>
+                        <a class="btn btn-secondary" href="/fr/guides/running-weather-clothing.html">À lire aussi : comment s’habiller pour courir</a>
+                    </div>
+                </section>
+
+                <section class="section" id="sources">
+                    <h2>Ce que l’application utilise</h2>
+                    <p>Route Companion consulte les prévisions le long de l’itinéraire sur le créneau prévu pour la sortie, puis applique ses propres règles de tenue. Les principales données prises en compte sont la température ressentie, la vitesse du vent, la probabilité et la quantité de pluie, l’indice UV, la lumière du jour, le brouillard, le mode vélo et votre tolérance au chaud ou au froid.</p>
+                    <p>L’application ne connaît pas tous les détails du terrain. L’ombre, les projections d’eau, les pauses café et l’intensité que vous visez restent à votre appréciation.</p>
+                    <p class="reference-note">Notes de référence : Route Companion utilise les données de prévision pour calculer la météo de l’itinéraire affichée dans l’application. Pour en savoir plus sur des notions comme la température ressentie et le refroidissement éolien, consultez : <a href="https://www.metoffice.gov.uk/weather/guides/what-is-feels-like-temperature">Met Office (Royaume-Uni)</a> et <a href="https://www.weather.gov/safety/cold-wind-chill-chart">NOAA / National Weather Service</a>.</p>
+                </section>
+            </article>
+
+            <aside class="article-related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Voir aussi</h2>
+                <div class="related-links">
+                    <a href="/fr/tools/route-weather.html">Outil météo d’itinéraire</a>
+                    <a href="https://play.google.com/store/apps/details?id=app.routecompanion">Disponible sur Google Play</a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- footer:start -->
+        <footer class="footer">
+            <p class="footer-links">
+                <a href="/fr/">Accueil</a>
+                <span class="dot">·</span>
+                <a href="/fr/tools/">Outils</a>
+                <span class="dot">·</span>
+                <a href="/fr/guides/">Guides</a>
+                <span class="dot">·</span>
+                <a href="/press.html">Presse</a>
+                <span class="dot">·</span>
+                <a href="https://www.instagram.com/route_companion_app/" rel="me noopener" target="_blank">Instagram</a>
+                <span class="dot">·</span>
+                <a href="https://www.reddit.com/r/RouteCompanion/" rel="me noopener" target="_blank">Reddit</a>
+                <span class="dot">·</span>
+                <a href="/privacy.html">Politique de confidentialité</a>
+                <span class="dot">·</span>
+                <a href="/terms.html">Conditions d’utilisation</a>
+                <span class="dot">·</span>
+                <a href="mailto:support@routecompanion.app">Assistance</a>
+            </p>
+            <p class="footer-copyright">© 2026 Route Companion. Tous droits réservés.</p>
+        </footer>
+        <!-- footer:end -->
+    </div>
+
+
+</body></html>
